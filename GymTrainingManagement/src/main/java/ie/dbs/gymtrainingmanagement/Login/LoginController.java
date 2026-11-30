@@ -39,7 +39,7 @@ public class LoginController {
         int roleId = login.getRole() == null
                 ? null : login.getRole().getId();
         LoginForm loginForm = new LoginForm(
-                login.getUserName(), login.getPassword(), roleId, login.isActive());
+                login.getUserName(), "", roleId, login.isActive());
 
         model.addAttribute("loginForm", loginForm);
         model.addAttribute("loginId", id);

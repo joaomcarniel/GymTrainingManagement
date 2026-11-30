@@ -19,7 +19,7 @@ public class Login {
     @Column(name = "user_name", nullable = false, length = 100)
     private String userName;
 
-    @Column(name = "password", nullable = false)
+    @Column(name = "password", nullable = false, length = 100)
     private String password;
 
     @ManyToOne(optional = false)

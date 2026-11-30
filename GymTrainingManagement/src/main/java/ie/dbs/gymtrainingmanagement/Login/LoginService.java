@@ -2,6 +2,7 @@ package ie.dbs.gymtrainingmanagement.Login;
 
 import ie.dbs.gymtrainingmanagement.Role.Role;
 import ie.dbs.gymtrainingmanagement.Role.RoleRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,10 +12,12 @@ import java.util.List;
 public class LoginService {
     private final LoginRepository loginRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public LoginService(LoginRepository loginRepository, RoleRepository roleRepository) {
+    public LoginService(LoginRepository loginRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
         this.loginRepository = loginRepository;
         this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public Login CreateLogin(LoginForm loginForm) {
@@ -23,7 +26,10 @@ public class LoginService {
         if (role == null) return null;
 
         Login login = new Login(
-                loginForm.getUserName(), loginForm.getPassword(), role, loginForm.isActive());
+                loginForm.getUserName(),
+                passwordEncoder.encode(loginForm.getPassword()),   // hashed
+                role,
+                loginForm.isActive());
         return loginRepository.save(login);
     }
 
@@ -54,7 +60,10 @@ public class LoginService {
                 .findById(form.getRoleId().longValue()).orElse(null);
         if (role == null) return null;
 
-        login.setPassword(form.getPassword());
+        // Only re-hash if a new password was typed in
+        if (form.getPassword() != null && !form.getPassword().isBlank()) {
+            login.setPassword(passwordEncoder.encode(form.getPassword()));
+        }
         login.setActive(form.isActive());
         login.setRole(role);
         return loginRepository.save(login);

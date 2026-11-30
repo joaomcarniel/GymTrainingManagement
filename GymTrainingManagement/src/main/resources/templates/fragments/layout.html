@@ -1,17 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<!--
-  Shared layout. Use it in every page like this:
 
-  <head th:replace="~{fragments/layout :: head('Page title')}"></head>
-  <body>
-  <nav th:replace="~{fragments/layout :: navbar('gyms')}"></nav>
-  ...
-  <script th:replace="~{fragments/layout :: scripts}"></script>
-  </body>
-
-  The value passed to navbar() marks the active menu item (gyms, equipment, logins).
--->
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,7 +53,6 @@
     </div>
 </nav>
 
-<!-- Messages sent by controllers with redirectAttributes.addFlashAttribute("error" / "success", ...) -->
 <div th:fragment="flash">
     <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
         <span th:text="${error}"></span>
