@@ -110,6 +110,10 @@ public class MemberService {
             throw new FieldValidationException(
                     "loginId", "This login is already linked to another member");
         }
+        if (memberRepository.countStaffUsingLogin(login) > 0) {
+            throw new FieldValidationException(
+                    "loginId", "This login is already linked to a staff member");
+        }
         return login;
     }
 

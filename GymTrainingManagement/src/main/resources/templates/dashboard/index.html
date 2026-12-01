@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('dashboard')}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <!-- The login is not linked to a member profile yet -->
+    <div th:if="${member == null}" class="alert alert-warning" role="alert">
+        Your login is not linked to a member profile yet. Please ask the gym staff to link it.
+    </div>
+
+    <th:block th:if="${member != null}">
+        <div class="mb-4">
+            <h1 class="h3 mb-1">Welcome, <span th:text="${member.fullName}"></span></h1>
+            <div class="text-muted">
+                <span th:text="${member.gym.name}"></span>
+                &middot; Member since <span th:text="${#temporals.format(member.registrationDate, 'dd/MM/yyyy')}"></span>
+                <span class="badge ms-1"
+                      th:classappend="${member.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                      th:text="${member.active} ? 'Active' : 'Inactive'"></span>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold" th:text="${activePlanCount}">0</div>
+                        <div class="text-muted">Active plans</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold" th:text="${#lists.size(plans)}">0</div>
+                        <div class="text-muted">Total plans</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="h5 mb-3">My workout plans</h2>
+
+        <div th:if="${#lists.isEmpty(plans)}" class="alert alert-info" role="alert">
+            You have no workout plan yet. Your trainer will add one for you.
+        </div>
+
+        <div class="card mb-4" th:each="view : ${plans}">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="fw-semibold" th:text="${view.plan.name}"></span>
+                    <span class="badge ms-2"
+                          th:classappend="${view.plan.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                          th:text="${view.plan.active} ? 'Active' : 'Inactive'"></span>
+                </div>
+                <small class="text-muted">
+                    Starts <span th:text="${#temporals.format(view.plan.startDate, 'dd/MM/yyyy')}"></span>
+                </small>
+            </div>
+            <div class="card-body">
+                <p class="mb-3" th:if="${view.plan.notes != null}" th:text="${view.plan.notes}"></p>
+
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th style="width: 60px;">#</th>
+                            <th>Day</th>
+                            <th>Exercise</th>
+                            <th>Sets x Reps</th>
+                            <th>Weight</th>
+                            <th>Rest</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${view.items}">
+                            <td th:text="${item.orderIndex}"></td>
+                            <td th:text="${item.dayLabel != null ? item.dayLabel : '-'}"></td>
+                            <td>
+                                <div th:text="${item.exercise.name}"></div>
+                                <div class="small text-muted" th:text="${item.exercise.muscleGroup.label}"></div>
+                            </td>
+                            <td class="fw-semibold" th:text="${item.sets + ' x ' + item.reps}"></td>
+                            <td th:text="${item.weightKg != null ? item.weightKg.stripTrailingZeros().toPlainString() + ' kg' : '-'}"></td>
+                            <td th:text="${item.restSeconds != null ? item.restSeconds + ' s' : '-'}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(view.items)}">
+                            <td colspan="6" class="text-center text-muted">No exercises in this plan yet.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

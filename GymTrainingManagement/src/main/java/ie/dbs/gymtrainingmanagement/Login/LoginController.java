@@ -1,11 +1,14 @@
 package ie.dbs.gymtrainingmanagement.Login;
 
+import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Role.RoleRepository;
 import jakarta.validation.Valid;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/logins")
@@ -58,19 +61,27 @@ public class LoginController {
             return "login/create";
         }
 
-        Login savedLogin = _loginService.CreateLogin(loginForm);
-        if (savedLogin == null) {
+        try {
+            Login savedLogin = _loginService.CreateLogin(loginForm);
+            if (savedLogin != null) return "redirect:/logins";
             bindingResult.rejectValue("roleId", "role.invalid",
                     "The selected role does not exist");
-            model.addAttribute("role", _roleRepository.findAll());
-            return "login/create";
+        } catch (FieldValidationException e) {
+            bindingResult.rejectValue(e.getField(), "invalid", e.getMessage());
         }
-        return "redirect:/logins";
+
+        model.addAttribute("roles", _roleRepository.findAll());
+        return "login/create";
     }
 
     @PostMapping("/{id}/delete")
-    public String DeleteLogin(@PathVariable Long id) {
-        _loginService.DeleteLogin(id);
+    public String DeleteLogin(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            _loginService.DeleteLogin(id);
+        } catch (DataIntegrityViolationException e) {
+            redirectAttributes.addFlashAttribute("error",
+                    "This login cannot be deleted because it is linked to a member or staff member. Unlink it first.");
+        }
         return "redirect:/logins";
     }
 
@@ -87,17 +98,18 @@ public class LoginController {
             return "login/edit";
         }
 
-        Login updatedLogin = _loginService.UpdateLogin(id, loginForm);
-        if (updatedLogin == null) {
-            if (_loginService.getLoginById(id) == null) {
-                return "redirect:/logins";
-            }
+        try {
+            Login updatedLogin = _loginService.UpdateLogin(id, loginForm);
+            if (updatedLogin != null) return "redirect:/logins";
+            if (_loginService.getLoginById(id) == null) return "redirect:/logins";
             bindingResult.rejectValue("roleId", "role.invalid",
                     "The selected role does not exist");
-            model.addAttribute("loginId", id);
-            model.addAttribute("roles", _roleRepository.findAll());
-            return "login/edit";
+        } catch (FieldValidationException e) {
+            bindingResult.rejectValue(e.getField(), "invalid", e.getMessage());
         }
-        return "redirect:/logins";
+
+        model.addAttribute("loginId", id);
+        model.addAttribute("roles", _roleRepository.findAll());
+        return "login/edit";
     }
 }

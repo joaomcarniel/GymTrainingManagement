@@ -80,7 +80,7 @@ public class GymController {
             gymService.deleteGym(id);
         } catch (DataIntegrityViolationException e) {
             redirectAttributes.addFlashAttribute("error",
-                    "This gym cannot be deleted because it still has members or equipment linked to it.");
+                    "This gym cannot be deleted because it still has members, staff or equipment linked to it.");
         }
         return "redirect:/gyms";
     }

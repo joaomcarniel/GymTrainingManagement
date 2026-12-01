@@ -1,11 +1,13 @@
 package ie.dbs.gymtrainingmanagement.Login;
 
+import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Role.Role;
 import ie.dbs.gymtrainingmanagement.Role.RoleRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -21,13 +23,18 @@ public class LoginService {
     }
 
     public Login CreateLogin(LoginForm loginForm) {
+        String userName = loginForm.getUserName().trim();
+        if (loginRepository.existsByUserNameIgnoreCase(userName)) {
+            throw new FieldValidationException("userName", "This user name is already taken");
+        }
+
         Role role = roleRepository
                 .findById(loginForm.getRoleId().longValue()).orElse(null);
         if (role == null) return null;
 
         Login login = new Login(
-                loginForm.getUserName(),
-                passwordEncoder.encode(loginForm.getPassword()),   // hashed
+                userName,
+                encodePassword(loginForm.getPassword()),   // hashed
                 role,
                 loginForm.isActive());
         return loginRepository.save(login);
@@ -48,6 +55,9 @@ public class LoginService {
     public boolean DeleteLogin(Long id) {
         if (!loginRepository.existsById(id)) return false;
         loginRepository.deleteById(id);
+        // Forces the delete now, so a foreign key error (login still linked to a member or staff member)
+        // is thrown here and the controller can show a message.
+        loginRepository.flush();
         return true;
     }
 
@@ -62,10 +72,18 @@ public class LoginService {
 
         // Only re-hash if a new password was typed in
         if (form.getPassword() != null && !form.getPassword().isBlank()) {
-            login.setPassword(passwordEncoder.encode(form.getPassword()));
+            login.setPassword(encodePassword(form.getPassword()));
         }
         login.setActive(form.isActive());
         login.setRole(role);
         return loginRepository.save(login);
+    }
+
+    /** BCrypt only uses the first 72 bytes, and refuses longer passwords. */
+    private String encodePassword(String rawPassword) {
+        if (rawPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new FieldValidationException("password", "Password is too long");
+        }
+        return passwordEncoder.encode(rawPassword);
     }
 }

@@ -12,7 +12,7 @@
 
 <nav th:fragment="navbar(active)" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" th:href="@{/gyms}">Gym Training</a>
+        <a class="navbar-brand fw-bold" th:href="@{/}">Gym Training</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav"
                 aria-expanded="false" aria-label="Toggle navigation">
@@ -20,6 +20,10 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item" th:if="${isMember}">
+                    <a class="nav-link" th:classappend="${active == 'dashboard'} ? 'active'"
+                       th:href="@{/dashboard}">Dashboard</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" th:classappend="${active == 'gyms'} ? 'active'"
                        th:href="@{/gyms}">Gyms</a>
@@ -32,7 +36,7 @@
                     <a class="nav-link" th:classappend="${active == 'gymequipment'} ? 'active'"
                        th:href="@{/gym-equipment}">Gym Equipment</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" th:if="${canManage}">
                     <a class="nav-link" th:classappend="${active == 'members'} ? 'active'"
                        th:href="@{/members}">Members</a>
                 </li>
@@ -40,15 +44,26 @@
                     <a class="nav-link" th:classappend="${active == 'exercises'} ? 'active'"
                        th:href="@{/exercises}">Exercises</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" th:if="${canManage}">
                     <a class="nav-link" th:classappend="${active == 'workoutplans'} ? 'active'"
                        th:href="@{/workout-plans}">Workout Plans</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" th:if="${isAdmin}">
+                    <a class="nav-link" th:classappend="${active == 'staff'} ? 'active'"
+                       th:href="@{/staff}">Staff</a>
+                </li>
+                <li class="nav-item" th:if="${isAdmin}">
                     <a class="nav-link" th:classappend="${active == 'logins'} ? 'active'"
                        th:href="@{/logins}">Logins</a>
                 </li>
             </ul>
+
+            <!-- Signed-in user and log out (a POST form, so the CSRF token is added automatically) -->
+            <form th:if="${currentUserName != null}" th:action="@{/logout}" method="post"
+                  class="d-flex align-items-center gap-2 mb-2 mb-lg-0">
+                <span class="navbar-text" th:text="${currentUserName}"></span>
+                <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+            </form>
         </div>
     </div>
 </nav>

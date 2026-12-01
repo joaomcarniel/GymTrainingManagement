@@ -9,7 +9,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Gym Equipment</h1>
-        <a class="btn btn-primary"
+        <a class="btn btn-primary" th:if="${isAdmin}"
            th:href="${selectedGymId != null} ? @{/gym-equipment/new(gymId=${selectedGymId})} : @{/gym-equipment/new}">
             Add Equipment to a Gym</a>
     </div>
@@ -39,7 +39,7 @@
             <th>Equipment</th>
             <th>Quantity</th>
             <th>Condition</th>
-            <th class="text-end">Actions</th>
+            <th class="text-end" th:if="${isAdmin}">Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -61,7 +61,7 @@
                       th:classappend="${item.condition.badgeClass}"
                       th:text="${item.condition.label}"></span>
             </td>
-            <td class="text-end">
+            <td class="text-end" th:if="${isAdmin}">
                 <a class="btn btn-sm btn-outline-secondary"
                    th:href="@{/gym-equipment/{id}/edit(id=${item.id})}">Edit</a>
                 <form th:action="@{/gym-equipment/{id}/delete(id=${item.id})}" method="post"
@@ -72,7 +72,7 @@
             </td>
         </tr>
         <tr th:if="${#lists.isEmpty(gymEquipmentList)}">
-            <td colspan="5" class="text-center text-muted">No equipment found for this selection.</td>
+            <td th:colspan="${isAdmin} ? 5 : 4" class="text-center text-muted">No equipment found for this selection.</td>
         </tr>
         </tbody>
     </table>

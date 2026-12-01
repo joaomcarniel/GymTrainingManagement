@@ -9,7 +9,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Equipment</h1>
-        <a class="btn btn-primary" th:href="@{/equipment/new}">Add New Equipment</a>
+        <a class="btn btn-primary" th:if="${isAdmin}" th:href="@{/equipment/new}">Add New Equipment</a>
     </div>
 
     <table class="table table-striped table-hover align-middle">
@@ -19,7 +19,7 @@
             <th>Name</th>
             <th>Muscle Group</th>
             <th>Description</th>
-            <th class="text-end">Actions</th>
+            <th class="text-end" th:if="${isAdmin}">Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -37,7 +37,7 @@
             <td th:text="${item.name}"></td>
             <td th:text="${item.muscleGroup.label}"></td>
             <td th:text="${#strings.isEmpty(item.description) ? '-' : #strings.abbreviate(item.description, 80)}"></td>
-            <td class="text-end">
+            <td class="text-end" th:if="${isAdmin}">
                 <a class="btn btn-sm btn-outline-secondary"
                    th:href="@{/equipment/{id}/edit(id=${item.id})}">Edit</a>
                 <form th:action="@{/equipment/{id}/delete(id=${item.id})}" method="post"
@@ -48,7 +48,8 @@
             </td>
         </tr>
         <tr th:if="${#lists.isEmpty(equipmentList)}">
-            <td colspan="5" class="text-center text-muted">No equipment found. Add your first equipment.</td>
+            <td th:colspan="${isAdmin} ? 5 : 4" class="text-center text-muted"
+                th:text="${isAdmin} ? 'No equipment found. Add your first equipment.' : 'No equipment found.'"></td>
         </tr>
         </tbody>
     </table>
