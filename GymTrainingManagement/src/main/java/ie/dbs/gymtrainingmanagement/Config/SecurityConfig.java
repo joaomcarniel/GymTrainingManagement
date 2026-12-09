@@ -61,7 +61,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/error", "/images/**").permitAll()
+                        .requestMatchers("/login", "/error", "/images/**", "/css/**").permitAll()
                         // Admin only
                         .requestMatchers("/logins/**", "/staff/**").hasRole(admin)
                         // Every signed-in user (admin, staff, member) can open these lists, read-only.
