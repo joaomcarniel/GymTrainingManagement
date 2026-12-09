@@ -1,5 +1,7 @@
 package ie.dbs.gymtrainingmanagement.WorkoutPlan;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Member.MemberService;
 import ie.dbs.gymtrainingmanagement.WorkoutPlanItem.WorkoutPlanItemService;
@@ -27,10 +29,24 @@ public class WorkoutPlanController {
     }
 
     @GetMapping
-    public String listWorkoutPlans(@RequestParam(required = false) Long memberId, Model model) {
-        model.addAttribute("workoutPlans", workoutPlanService.getWorkoutPlans(memberId));
-        model.addAttribute("members", memberService.getMembers());
+    public String listWorkoutPlans(
+            @RequestParam(required = false) Long memberId,
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<WorkoutPlan> workoutPlanPage = workoutPlanService.getWorkoutPlans(
+                memberId,
+                PageRequest.of(page, 10, Sort.by("startDate").descending())
+        );
+
+        model.addAttribute("workoutPlans", workoutPlanPage.getContent());
+        model.addAttribute("workoutPlanPage", workoutPlanPage);
+
+        model.addAttribute("members", memberService.getAllMembers());
         model.addAttribute("selectedMemberId", memberId);
+
         return "workoutplan/list";
     }
 
@@ -120,6 +136,6 @@ public class WorkoutPlanController {
     }
 
     private void addFormData(Model model) {
-        model.addAttribute("members", memberService.getMembers());
+        model.addAttribute("members", memberService.getAllMembers());
     }
 }

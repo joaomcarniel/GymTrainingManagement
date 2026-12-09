@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Member;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Gym.GymService;
@@ -22,8 +25,19 @@ public class MemberController {
     }
 
     @GetMapping
-    public String listMembers(Model model) {
-        model.addAttribute("members", memberService.getMembers());
+    public String listMembers(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<Member> memberPage = memberService.getMembers(
+                PageRequest.of(page, 10, Sort.by("fullName").ascending())
+        );
+
+        model.addAttribute("members", memberPage.getContent());
+        model.addAttribute("memberPage", memberPage);
+
         return "member/list";
     }
 
@@ -104,7 +118,7 @@ public class MemberController {
     }
 
     private void addFormData(Model model, Long memberId) {
-        model.addAttribute("gyms", gymService.getGyms());
+        model.addAttribute("gyms", gymService.getAllGyms());
         model.addAttribute("logins", memberService.getAvailableLogins(memberId));
     }
 }

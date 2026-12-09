@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Login;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Role.Role;
@@ -41,10 +43,9 @@ public class LoginService {
     }
 
     @Transactional(readOnly = true)
-    public List<Login> GetLogins() {
-        return loginRepository.findAll();
+    public Page<Login> GetLogins(Pageable pageable) {
+        return loginRepository.findAll(pageable);
     }
-
     @Transactional(readOnly = true)
     public Login getLoginById(Long id) {
         return loginRepository.findById(id).orElse(null);

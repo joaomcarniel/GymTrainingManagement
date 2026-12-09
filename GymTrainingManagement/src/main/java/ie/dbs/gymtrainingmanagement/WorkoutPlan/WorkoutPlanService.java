@@ -1,5 +1,6 @@
 package ie.dbs.gymtrainingmanagement.WorkoutPlan;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Member.Member;
 import ie.dbs.gymtrainingmanagement.Member.MemberRepository;
@@ -33,12 +34,11 @@ public class WorkoutPlanService {
         return workoutPlanRepository.save(plan);
     }
 
-    /** All plans, or only the ones of one member when memberId is given. */
     @Transactional(readOnly = true)
-    public List<WorkoutPlan> getWorkoutPlans(Long memberId) {
+    public Page<WorkoutPlan> getWorkoutPlans(Long memberId, Pageable pageable) {
         return memberId == null
-                ? workoutPlanRepository.findAllWithDetails()
-                : workoutPlanRepository.findByMemberIdWithDetails(memberId);
+                ? workoutPlanRepository.findAllWithDetails(pageable)
+                : workoutPlanRepository.findByMemberIdWithDetails(memberId, pageable);
     }
 
     @Transactional(readOnly = true)

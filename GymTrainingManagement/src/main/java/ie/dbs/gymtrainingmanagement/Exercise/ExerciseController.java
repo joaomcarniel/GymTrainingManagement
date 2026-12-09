@@ -1,10 +1,14 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
+import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentService;
 import ie.dbs.gymtrainingmanagement.Equipment.MuscleGroup;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,8 +27,19 @@ public class ExerciseController {
     }
 
     @GetMapping
-    public String listExercises(Model model) {
-        model.addAttribute("exercises", exerciseService.getExercises());
+    public String listExercises(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<Exercise> exercisePage = exerciseService.getExercises(
+                PageRequest.of(page, 10, Sort.by("name").ascending())
+        );
+
+        model.addAttribute("exercises", exercisePage.getContent());
+        model.addAttribute("exercisePage", exercisePage);
+
         return "exercise/list";
     }
 
@@ -104,6 +119,6 @@ public class ExerciseController {
 
     private void addFormData(Model model) {
         model.addAttribute("muscleGroups", MuscleGroup.values());
-        model.addAttribute("equipmentList", equipmentService.getEquipment());
+        model.addAttribute("equipmentList", equipmentService.getAllEquipment());
     }
 }

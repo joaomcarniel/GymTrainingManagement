@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Staff;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Gym.Gym;
@@ -44,10 +47,14 @@ public class StaffService {
     }
 
     @Transactional(readOnly = true)
-    public List<Staff> getStaff() {
-        return staffRepository.findAllWithDetails();
+    public Page<Staff> getStaff(Pageable pageable) {
+        return staffRepository.findAll(pageable);
     }
 
+    @Transactional(readOnly = true)
+    public List<Staff> getAllStaff() {
+        return staffRepository.findAll(Sort.by("fullName").ascending());
+    }
     @Transactional(readOnly = true)
     public Staff getStaffById(Long id) {
         return staffRepository.findById(id).orElse(null);

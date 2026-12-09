@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Gym;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -18,8 +21,19 @@ public class GymController {
     }
 
     @GetMapping
-    public String listGyms(Model model) {
-        model.addAttribute("gyms", gymService.getGyms());
+    public String listGyms(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<Gym> gymPage = gymService.getGyms(
+                PageRequest.of(page, 10, Sort.by("name").ascending())
+        );
+
+        model.addAttribute("gyms", gymPage.getContent());
+        model.addAttribute("gymPage", gymPage);
+
         return "gym/list";
     }
 

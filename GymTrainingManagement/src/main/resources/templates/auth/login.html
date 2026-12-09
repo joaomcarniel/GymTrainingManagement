@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Sign in')}"></head>
-<body class="bg-light">
+<body style="background-color: #F58220;">
 
 <main class="container d-flex align-items-center justify-content-center min-vh-100">
     <div class="card shadow-sm w-100" style="max-width: 400px;">
         <div class="card-body p-4">
-            <h1 class="h4 text-center mb-1">Gym Training Management</h1>
-            <p class="text-muted text-center mb-4">Sign in to continue</p>
+            <div class="text-center mb-3">
+                <img th:src="@{/images/SoulFitnessLogo.png}"
+                     alt="Soul Fitness Logo"
+                     style="height: 100px; width: auto; max-width: 250px;
+                object-fit: contain;">
+            </div>
 
             <div th:if="${param.error}" class="alert alert-danger" role="alert">
                 Invalid user name or password, or the account is inactive.
@@ -35,7 +39,11 @@
                            maxlength="72" autocomplete="current-password" required>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Sign in</button>
+                <button type="submit"
+                        class="btn w-100 text-white fw-bold"
+                        style="background-color: #F58220; border-color: #F58220;">
+                    Sign in
+                </button>
             </form>
         </div>
     </div>

@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Member;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
 
 import ie.dbs.gymtrainingmanagement.Login.Login;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -36,4 +39,18 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
             "and not exists (select s.id from Staff s where s.login = l) " +
             "order by l.userName")
     List<Login> findAvailableLogins(@Param("memberId") Long memberId);
+
+    @Query(
+            value = """
+                SELECT m
+                FROM Member m
+                LEFT JOIN FETCH m.gym
+                LEFT JOIN FETCH m.login
+                """,
+            countQuery = """
+                SELECT COUNT(m)
+                FROM Member m
+                """
+    )
+    Page<Member> findAllWithDetails(Pageable pageable);
 }

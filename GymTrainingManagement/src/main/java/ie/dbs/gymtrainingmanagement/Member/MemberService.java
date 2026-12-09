@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Member;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import ie.dbs.gymtrainingmanagement.Login.Login;
 import ie.dbs.gymtrainingmanagement.Login.LoginRepository;
@@ -44,7 +46,12 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
-    public List<Member> getMembers() {
+    public Page<Member> getMembers(Pageable pageable) {
+        return memberRepository.findAllWithDetails(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Member> getAllMembers() {
         return memberRepository.findAllWithDetails();
     }
 

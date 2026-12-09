@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Equipment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Storage.InvalidImageException;
 import jakarta.validation.Valid;
@@ -19,8 +22,17 @@ public class EquipmentController {
     }
 
     @GetMapping
-    public String listEquipment(Model model) {
-        model.addAttribute("equipmentList", equipmentService.getEquipment());
+    public String listEquipment(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+        page = Math.max(0, page);
+        Page<Equipment> equipmentPage = equipmentService.getEquipment(
+                PageRequest.of(page, 10, Sort.by("name").ascending())
+        );
+
+        model.addAttribute("equipmentList", equipmentPage.getContent());
+        model.addAttribute("equipmentPage", equipmentPage);
+
         return "equipment/list";
     }
 
@@ -79,7 +91,6 @@ public class EquipmentController {
         }
 
         try {
-            // If the equipment no longer exists the service returns null, and we go back to the list.
             equipmentService.updateEquipment(id, equipmentForm);
         } catch (InvalidImageException e) {
             bindingResult.rejectValue("image", "image.invalid", e.getMessage());

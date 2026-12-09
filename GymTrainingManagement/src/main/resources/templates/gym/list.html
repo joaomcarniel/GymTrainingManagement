@@ -2,50 +2,140 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Gyms')}"></head>
 <body>
+
 <nav th:replace="~{fragments/layout :: navbar('gyms')}"></nav>
 
-<main class="container">
-    <div th:replace="~{fragments/layout :: flash}"></div>
+<div class="container">
+    <main class="main-content">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Gyms</h1>
-        <a class="btn btn-primary" th:if="${isAdmin}" th:href="@{/gyms/new}">Add New Gym</a>
-    </div>
+        <div th:replace="~{fragments/layout :: flash}"></div>
 
-    <table class="table table-striped table-hover align-middle">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th>Phone</th>
-            <th class="text-end" th:if="${isAdmin}">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="gym : ${gyms}">
-            <td th:text="${gym.id}"></td>
-            <td th:text="${gym.name}"></td>
-            <td th:text="${gym.address?.fullAddress}"></td>
-            <td th:text="${#strings.isEmpty(gym.phone) ? '-' : gym.phone}"></td>
-            <td class="text-end" th:if="${isAdmin}">
-                <a class="btn btn-sm btn-outline-secondary"
-                   th:href="@{/gyms/{id}/edit(id=${gym.id})}">Edit</a>
-                <form th:action="@{/gyms/{id}/delete(id=${gym.id})}" method="post"
-                      class="d-inline"
-                      onsubmit="return confirm('Delete this gym?');">
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                </form>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(gyms)}">
-            <td th:colspan="${isAdmin} ? 5 : 4" class="text-center text-muted"
-                th:text="${isAdmin} ? 'No gyms found. Add your first gym.' : 'No gyms found.'"></td>
-        </tr>
-        </tbody>
-    </table>
-</main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Gyms</h1>
+            <a class="btn btn-primary"
+               th:if="${isAdmin}"
+               th:href="@{/gyms/new}">
+                Add New Gym
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th class="text-end" th:if="${isAdmin}">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="gym : ${gyms}">
+                    <td th:text="${gym.id}"></td>
+                    <td th:text="${gym.name}"></td>
+                    <td th:text="${gym.address?.fullAddress}"></td>
+                    <td th:text="${#strings.isEmpty(gym.phone) ? '-' : gym.phone}"></td>
+
+                    <td class="text-end" th:if="${isAdmin}">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{/gyms/{id}/edit(id=${gym.id})}">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/gyms/{id}/delete(id=${gym.id})}"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Delete this gym?');">
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(gyms)}">
+                    <td th:colspan="${isAdmin} ? 5 : 4"
+                        class="text-center text-muted"
+                        th:text="${isAdmin} ? 'No gyms found. Add your first gym.' : 'No gyms found.'">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex flex-column flex-md-row justify-content-between
+                    align-items-center mt-4 gap-3"
+             th:if="${gymPage.totalElements > 0}">
+
+            <small class="text-muted"
+                   th:text="|Showing ${gymPage.number * gymPage.size + 1}
+                   to ${gymPage.number * gymPage.size + gymPage.numberOfElements}
+                   of ${gymPage.totalElements} gyms|">
+            </small>
+
+            <nav aria-label="Gym pagination"
+                 th:if="${gymPage.totalPages > 1}">
+
+                <ul class="pagination mb-0">
+
+                    <!-- Previous -->
+                    <li class="page-item"
+                        th:classappend="${gymPage.first} ? 'disabled'">
+
+                        <a class="page-link"
+                           th:if="${!gymPage.first}"
+                           th:href="@{/gyms(page=${gymPage.number - 1})}">
+                            Previous
+                        </a>
+
+                        <span class="page-link"
+                              th:if="${gymPage.first}">
+                            Previous
+                        </span>
+                    </li>
+
+                    <!-- Page numbers -->
+                    <li class="page-item"
+                        th:each="pageNumber : ${#numbers.sequence(0, gymPage.totalPages - 1)}"
+                        th:classappend="${pageNumber == gymPage.number} ? 'active'">
+
+                        <a class="page-link"
+                           th:href="@{/gyms(page=${pageNumber})}"
+                           th:text="${pageNumber + 1}">
+                        </a>
+                    </li>
+
+                    <!-- Next -->
+                    <li class="page-item"
+                        th:classappend="${gymPage.last} ? 'disabled'">
+
+                        <a class="page-link"
+                           th:if="${!gymPage.last}"
+                           th:href="@{/gyms(page=${gymPage.number + 1})}">
+                            Next
+                        </a>
+
+                        <span class="page-link"
+                              th:if="${gymPage.last}">
+                            Next
+                        </span>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 <script th:replace="~{fragments/layout :: scripts}"></script>
+
 </body>
 </html>
+```

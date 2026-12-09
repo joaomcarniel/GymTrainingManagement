@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Equipment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import ie.dbs.gymtrainingmanagement.Storage.ImageStorageService;
 import org.springframework.data.domain.Sort;
@@ -32,10 +34,13 @@ public class EquipmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<Equipment> getEquipment() {
-        return equipmentRepository.findAll(Sort.by("name"));
+    public Page<Equipment> getEquipment(Pageable pageable) {
+        return equipmentRepository.findAll(pageable);
     }
-
+    @Transactional(readOnly = true)
+    public List<Equipment> getAllEquipment() {
+        return equipmentRepository.findAll(Sort.by("name").ascending());
+    }
     @Transactional(readOnly = true)
     public Equipment getEquipmentById(Long id) {
         return equipmentRepository.findById(id).orElse(null);

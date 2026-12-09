@@ -116,6 +116,6 @@ public class WorkoutPlanItemController {
 
     private void addFormData(WorkoutPlan plan, Model model) {
         model.addAttribute("workoutPlan", plan);
-        model.addAttribute("exercises", exerciseService.getExercises());
+        model.addAttribute("exercises", exerciseService.getAllExercises());
     }
 }

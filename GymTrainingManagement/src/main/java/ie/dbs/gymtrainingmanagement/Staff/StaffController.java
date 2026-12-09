@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Staff;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Gym.GymService;
@@ -21,8 +24,19 @@ public class StaffController {
     }
 
     @GetMapping
-    public String listStaff(Model model) {
-        model.addAttribute("staffList", staffService.getStaff());
+    public String listStaff(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<Staff> staffPage = staffService.getStaff(
+                PageRequest.of(page, 10, Sort.by("fullName").ascending())
+        );
+
+        model.addAttribute("staffList", staffPage.getContent());
+        model.addAttribute("staffPage", staffPage);
+
         return "staff/list";
     }
 
@@ -99,7 +113,7 @@ public class StaffController {
     }
 
     private void addFormData(Model model, Long staffId) {
-        model.addAttribute("gyms", gymService.getGyms());
+        model.addAttribute("gyms", gymService.getAllGyms());
         model.addAttribute("logins", staffService.getAvailableLogins(staffId));
     }
 }

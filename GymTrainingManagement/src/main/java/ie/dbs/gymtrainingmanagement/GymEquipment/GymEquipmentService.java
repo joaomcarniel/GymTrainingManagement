@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.GymEquipment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
@@ -42,12 +44,19 @@ public class GymEquipmentService {
                 new GymEquipment(gym, equipment, form.getQuantity(), form.getCondition()));
     }
 
-    /** All records, or only the ones of one gym when gymId is given. */
     @Transactional(readOnly = true)
     public List<GymEquipment> getGymEquipment(Long gymId) {
         return gymId == null
                 ? gymEquipmentRepository.findAllWithDetails()
                 : gymEquipmentRepository.findByGymIdWithDetails(gymId);
+    }
+
+
+    @Transactional(readOnly = true)
+    public Page<GymEquipment> getGymEquipment(Long gymId, Pageable pageable) {
+        return gymId == null
+                ? gymEquipmentRepository.findAllWithDetails(pageable)
+                : gymEquipmentRepository.findByGymIdWithDetails(gymId, pageable);
     }
 
     @Transactional(readOnly = true)

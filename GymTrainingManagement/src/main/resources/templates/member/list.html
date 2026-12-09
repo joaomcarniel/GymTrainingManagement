@@ -1,62 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Members')}"></head>
 <body>
+
 <nav th:replace="~{fragments/layout :: navbar('members')}"></nav>
 
-<main class="container">
-    <div th:replace="~{fragments/layout :: flash}"></div>
+<div class="container">
+    <main class="main-content">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Members</h1>
-        <a class="btn btn-primary" th:href="@{/members/new}">Add New Member</a>
-    </div>
+        <div th:replace="~{fragments/layout :: flash}"></div>
 
-    <table class="table table-striped table-hover align-middle">
-        <thead>
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Gym</th>
-            <th>Login</th>
-            <th>Registered</th>
-            <th>Status</th>
-            <th class="text-end">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="member : ${members}">
-            <td th:text="${member.fullName}"></td>
-            <td th:text="${member.email}"></td>
-            <td th:text="${#strings.isEmpty(member.phone) ? '-' : member.phone}"></td>
-            <td th:text="${member.gym.name}"></td>
-            <td th:text="${member.login != null ? member.login.userName : '-'}"></td>
-            <td th:text="${#temporals.format(member.registrationDate, 'dd/MM/yyyy')}"></td>
-            <td>
-                <span class="badge"
-                      th:classappend="${member.active} ? 'text-bg-success' : 'text-bg-secondary'"
-                      th:text="${member.active} ? 'Active' : 'Inactive'"></span>
-            </td>
-            <td class="text-end">
-                <a class="btn btn-sm btn-outline-secondary"
-                   th:href="@{/members/{id}/edit(id=${member.id})}">Edit</a>
-                <a class="btn btn-sm btn-outline-primary"
-                   th:href="@{/workout-plans(memberId=${member.id})}">Plans</a>
-                <form th:action="@{/members/{id}/delete(id=${member.id})}" method="post"
-                      class="d-inline"
-                      onsubmit="return confirm('Delete this member?');">
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                </form>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(members)}">
-            <td colspan="8" class="text-center text-muted">No members found. Add your first member.</td>
-        </tr>
-        </tbody>
-    </table>
-</main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Members</h1>
+            <a class="btn btn-primary" th:href="@{/members/new}">
+                Add New Member
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Gym</th>
+                    <th>Login</th>
+                    <th>Registered</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="member : ${members}">
+                    <td th:text="${member.fullName}"></td>
+                    <td th:text="${member.email}"></td>
+                    <td th:text="${#strings.isEmpty(member.phone) ? '-' : member.phone}"></td>
+                    <td th:text="${member.gym.name}"></td>
+                    <td th:text="${member.login != null ? member.login.userName : '-'}"></td>
+
+                    <td th:text="${#temporals.format(member.registrationDate, 'dd/MM/yyyy')}"></td>
+
+                    <td>
+                        <span class="badge"
+                              th:classappend="${member.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                              th:text="${member.active} ? 'Active' : 'Inactive'">
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{/members/{id}/edit(id=${member.id})}">
+                            Edit
+                        </a>
+
+                        <a class="btn btn-sm btn-outline-primary"
+                           th:href="@{/workout-plans(memberId=${member.id})}">
+                            Plans
+                        </a>
+
+                        <form th:action="@{/members/{id}/delete(id=${member.id})}"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Delete this member?');">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(members)}">
+                    <td colspan="8" class="text-center text-muted">
+                        No members found. Add your first member.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex flex-column flex-md-row justify-content-between
+                    align-items-center mt-4 gap-3"
+             th:if="${memberPage != null and memberPage.totalElements > 0}">
+
+            <small class="text-muted"
+                   th:text="|Showing ${memberPage.number * memberPage.size + 1}
+                   to ${memberPage.number * memberPage.size + memberPage.numberOfElements}
+                   of ${memberPage.totalElements} members|">
+            </small>
+
+            <nav aria-label="Members pagination"
+                 th:if="${memberPage.totalPages > 1}">
+
+                <ul class="pagination mb-0">
+
+                    <!-- Previous -->
+                    <li class="page-item"
+                        th:classappend="${memberPage.first} ? 'disabled'">
+
+                        <a class="page-link"
+                           th:if="${!memberPage.first}"
+                           th:href="@{/members(page=${memberPage.number - 1})}">
+                            Previous
+                        </a>
+
+                        <span class="page-link" th:if="${memberPage.first}">
+                            Previous
+                        </span>
+                    </li>
+
+                    <!-- Page numbers -->
+                    <li class="page-item"
+                        th:each="pageNumber : ${#numbers.sequence(0, memberPage.totalPages - 1)}"
+                        th:classappend="${pageNumber == memberPage.number} ? 'active'">
+
+                        <a class="page-link"
+                           th:href="@{/members(page=${pageNumber})}"
+                           th:text="${pageNumber + 1}">
+                        </a>
+                    </li>
+
+                    <!-- Next -->
+                    <li class="page-item"
+                        th:classappend="${memberPage.last} ? 'disabled'">
+
+                        <a class="page-link"
+                           th:if="${!memberPage.last}"
+                           th:href="@{/members(page=${memberPage.number + 1})}">
+                            Next
+                        </a>
+
+                        <span class="page-link" th:if="${memberPage.last}">
+                            Next
+                        </span>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 <script th:replace="~{fragments/layout :: scripts}"></script>
+
 </body>
 </html>

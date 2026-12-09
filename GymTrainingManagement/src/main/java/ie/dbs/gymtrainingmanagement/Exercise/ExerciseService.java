@@ -1,8 +1,12 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,7 +38,11 @@ public class ExerciseService {
     }
 
     @Transactional(readOnly = true)
-    public List<Exercise> getExercises() {
+    public Page<Exercise> getExercises(Pageable pageable) {
+        return exerciseRepository.findAll(pageable);
+    }
+    @Transactional(readOnly = true)
+    public List<Exercise> getAllExercises() {
         return exerciseRepository.findAllWithDetails();
     }
 

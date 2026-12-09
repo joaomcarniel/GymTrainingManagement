@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Gym;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -24,10 +26,14 @@ public class GymService {
     }
 
     @Transactional(readOnly = true)
-    public List<Gym> getGyms() {
-        return gymRepository.findAll(Sort.by("name"));
+    public Page<Gym> getGyms(Pageable pageable) {
+        return gymRepository.findAll(pageable);
     }
 
+    @Transactional(readOnly = true)
+    public List<Gym> getAllGyms() {
+        return gymRepository.findAll(Sort.by("name").ascending());
+    }
     @Transactional(readOnly = true)
     public Gym getGymById(Long id) {
         return gymRepository.findById(id).orElse(null);

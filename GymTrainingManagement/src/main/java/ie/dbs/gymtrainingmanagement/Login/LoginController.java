@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.Login;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Role.RoleRepository;
@@ -22,8 +25,19 @@ public class LoginController {
     }
 
     @GetMapping
-    public String ListLogins(Model model) {
-        model.addAttribute("logins", _loginService.GetLogins());
+    public String ListLogins(
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<Login> loginPage = _loginService.GetLogins(
+                PageRequest.of(page, 10, Sort.by("userName").ascending())
+        );
+
+        model.addAttribute("logins", loginPage.getContent());
+        model.addAttribute("loginPage", loginPage);
+
         return "login/list";
     }
 

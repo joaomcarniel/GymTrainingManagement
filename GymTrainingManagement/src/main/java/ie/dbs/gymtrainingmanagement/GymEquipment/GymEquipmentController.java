@@ -1,4 +1,7 @@
 package ie.dbs.gymtrainingmanagement.GymEquipment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentService;
@@ -25,10 +28,24 @@ public class GymEquipmentController {
     }
 
     @GetMapping
-    public String listGymEquipment(@RequestParam(required = false) Long gymId, Model model) {
-        model.addAttribute("gymEquipmentList", gymEquipmentService.getGymEquipment(gymId));
-        model.addAttribute("gyms", gymService.getGyms());
+    public String listGymEquipment(
+            @RequestParam(required = false) Long gymId,
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
+        page = Math.max(0, page);
+
+        Page<GymEquipment> gymEquipmentPage = gymEquipmentService.getGymEquipment(
+                gymId,
+                PageRequest.of(page, 10, Sort.by("id").descending())
+        );
+
+        model.addAttribute("gymEquipmentList", gymEquipmentPage.getContent());
+        model.addAttribute("gymEquipmentPage", gymEquipmentPage);
+
+        model.addAttribute("gyms", gymService.getAllGyms());
         model.addAttribute("selectedGymId", gymId);
+
         return "gymequipment/list";
     }
 
@@ -100,8 +117,8 @@ public class GymEquipmentController {
     }
 
     private void addFormData(Model model) {
-        model.addAttribute("gyms", gymService.getGyms());
-        model.addAttribute("equipmentList", equipmentService.getEquipment());
+        model.addAttribute("gyms", gymService.getAllGyms());
+        model.addAttribute("equipmentList", equipmentService.getAllEquipment());
         model.addAttribute("conditions", EquipmentCondition.values());
     }
 

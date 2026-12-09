@@ -1,5 +1,8 @@
 package ie.dbs.gymtrainingmanagement.GymEquipment;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -20,4 +23,38 @@ public interface GymEquipmentRepository extends JpaRepository<GymEquipment, Long
     List<GymEquipment> findByGymIdWithDetails(@Param("gymId") Long gymId);
 
     boolean existsByGymIdAndEquipmentId(Long gymId, Long equipmentId);
+
+
+    @Query(
+            value = """
+                SELECT ge
+                FROM GymEquipment ge
+                LEFT JOIN FETCH ge.gym
+                LEFT JOIN FETCH ge.equipment
+                """,
+            countQuery = """
+                SELECT COUNT(ge)
+                FROM GymEquipment ge
+                """
+    )
+    Page<GymEquipment> findAllWithDetails(Pageable pageable);
+
+
+    @Query(
+            value = """
+                SELECT ge
+                FROM GymEquipment ge
+                LEFT JOIN FETCH ge.gym
+                LEFT JOIN FETCH ge.equipment
+                WHERE ge.gym.id = :gymId
+                """,
+            countQuery = """
+                SELECT COUNT(ge)
+                FROM GymEquipment ge
+                WHERE ge.gym.id = :gymId
+                """
+    )
+    Page<GymEquipment> findByGymIdWithDetails(
+            @Param("gymId") Long gymId,
+            Pageable pageable);
 }
