@@ -1,8 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentService;
 import ie.dbs.gymtrainingmanagement.Equipment.MuscleGroup;
@@ -30,16 +28,12 @@ public class ExerciseController {
     public String listExercises(
             @RequestParam(defaultValue = "0") int page,
             Model model) {
-
         page = Math.max(0, page);
-
         Page<Exercise> exercisePage = exerciseService.getExercises(
                 PageRequest.of(page, 10, Sort.by("name").ascending())
         );
-
         model.addAttribute("exercises", exercisePage.getContent());
         model.addAttribute("exercisePage", exercisePage);
-
         return "exercise/list";
     }
 
@@ -93,7 +87,6 @@ public class ExerciseController {
 
         if (!bindingResult.hasErrors()) {
             try {
-                // If the exercise no longer exists the service returns null, and we go back to the list.
                 exerciseService.updateExercise(id, exerciseForm);
                 return "redirect:/exercises";
             } catch (FieldValidationException e) {

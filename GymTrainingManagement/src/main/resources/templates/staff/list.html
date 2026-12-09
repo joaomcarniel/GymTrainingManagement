@@ -3,13 +3,10 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Staff')}"></head>
 <body>
-
 <nav th:replace="~{fragments/layout :: navbar('staff')}"></nav>
-
 <div class="container">
     <main class="main-content">
         <div th:replace="~{fragments/layout :: flash}"></div>
-
         <div class="d-flex flex-column flex-md-row justify-content-between
                     align-items-md-center gap-3 mb-4">
             <h1 class="h3 mb-0">Staff</h1>
@@ -17,7 +14,6 @@
                 Add New Staff Member
             </a>
         </div>
-
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
                 <thead>
@@ -33,7 +29,6 @@
                     <th class="text-end">Actions</th>
                 </tr>
                 </thead>
-
                 <tbody>
                 <tr th:each="staff : ${staffList}">
                     <td th:text="${staff.fullName}"></td>
@@ -43,20 +38,17 @@
                     <td th:text="${staff.gym != null ? staff.gym.name : 'All / none'}"></td>
                     <td th:text="${staff.login != null ? staff.login.userName + ' (' + staff.login.role.description + ')' : '-'}"></td>
                     <td th:text="${#temporals.format(staff.hireDate, 'dd/MM/yyyy')}"></td>
-
                     <td>
                         <span class="badge"
                               th:classappend="${staff.active} ? 'text-bg-success' : 'text-bg-secondary'"
                               th:text="${staff.active} ? 'Active' : 'Inactive'">
                         </span>
                     </td>
-
                     <td class="text-end text-nowrap">
                         <a class="btn btn-sm btn-outline-secondary"
                            th:href="@{/staff/{id}/edit(id=${staff.id})}">
                             Edit
                         </a>
-
                         <form th:action="@{/staff/{id}/delete(id=${staff.id})}"
                               method="post"
                               class="d-inline"
@@ -67,7 +59,6 @@
                         </form>
                     </td>
                 </tr>
-
                 <tr th:if="${#lists.isEmpty(staffList)}">
                     <td colspan="9" class="text-center text-muted py-4">
                         No staff found. Add your first staff member.
@@ -76,20 +67,15 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Pagination -->
         <div class="d-flex flex-column flex-md-row justify-content-between
                     align-items-center mt-4 gap-3"
              th:if="${staffPage.totalElements > 0}">
-
             <small class="text-muted"
                    th:text="|Showing ${staffPage.number * staffPage.size + 1} to ${staffPage.number * staffPage.size + staffPage.numberOfElements} of ${staffPage.totalElements} records|">
             </small>
-
             <nav aria-label="Staff pagination"
                  th:if="${staffPage.totalPages > 1}">
                 <ul class="pagination mb-0">
-
                     <li class="page-item"
                         th:classappend="${staffPage.first} ? 'disabled'">
                         <a class="page-link"
@@ -101,7 +87,6 @@
                             Previous
                         </span>
                     </li>
-
                     <li class="page-item"
                         th:each="pageNumber : ${#numbers.sequence(0, staffPage.totalPages - 1)}"
                         th:classappend="${pageNumber == staffPage.number} ? 'active'">
@@ -110,7 +95,6 @@
                            th:text="${pageNumber + 1}">
                         </a>
                     </li>
-
                     <li class="page-item"
                         th:classappend="${staffPage.last} ? 'disabled'">
                         <a class="page-link"
@@ -122,7 +106,6 @@
                             Next
                         </span>
                     </li>
-
                 </ul>
             </nav>
         </div>

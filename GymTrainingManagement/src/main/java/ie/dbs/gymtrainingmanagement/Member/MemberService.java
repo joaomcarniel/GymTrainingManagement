@@ -1,7 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Member;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import ie.dbs.gymtrainingmanagement.Login.Login;
 import ie.dbs.gymtrainingmanagement.Login.LoginRepository;
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
@@ -9,12 +8,10 @@ import ie.dbs.gymtrainingmanagement.Gym.Gym;
 import ie.dbs.gymtrainingmanagement.Gym.GymRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
 public class MemberService {
-    // Used instead of null in queries, because no member has this id
     private static final long NO_MEMBER = -1L;
 
     private final MemberRepository memberRepository;
@@ -60,7 +57,6 @@ public class MemberService {
         return memberRepository.findById(id).orElse(null);
     }
 
-    /** Logins that can still be linked to a member. Pass the member being edited, or null when creating. */
     @Transactional(readOnly = true)
     public List<Login> getAvailableLogins(Long memberId) {
         return memberRepository.findAvailableLogins(memberId == null ? NO_MEMBER : memberId);
@@ -93,8 +89,6 @@ public class MemberService {
     public boolean deleteMember(Long id) {
         if (!memberRepository.existsById(id)) return false;
         memberRepository.deleteById(id);
-        // Forces the delete now, so a foreign key error (member still has workout plans)
-        // is thrown here and the controller can show a message.
         memberRepository.flush();
         return true;
     }
@@ -105,7 +99,6 @@ public class MemberService {
                         "gymId", "The selected gym does not exist"));
     }
 
-    // loginId is optional, so null means "no login".
     private Login findLogin(Long loginId, long currentMemberId) {
         if (loginId == null) return null;
 

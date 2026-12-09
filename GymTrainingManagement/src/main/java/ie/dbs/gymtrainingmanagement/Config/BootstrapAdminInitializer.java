@@ -14,17 +14,6 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 
-/**
- * Start-up helper, in two steps:
- *  1. Makes sure the three roles exist (admin, staff, member), creating any that are missing.
- *     There is no page to manage roles, so this keeps the roles used by SecurityConfig in the database.
- *  2. With every page behind a login, an empty database has no way in.
- *     When the password below is set, the first start creates an admin login.
- * It never overwrites an existing login. Remove the password from the configuration afterwards.
- *
- *   app.security.bootstrap-admin-username   (default "admin")
- *   app.security.bootstrap-admin-password   (set it with the APP_SECURITY_BOOTSTRAP_ADMIN_PASSWORD environment variable)
- */
 @Component
 public class BootstrapAdminInitializer implements ApplicationRunner {
 

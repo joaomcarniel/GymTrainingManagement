@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.WorkoutPlanItem;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Exercise.ExerciseService;
 import ie.dbs.gymtrainingmanagement.WorkoutPlan.WorkoutPlan;
@@ -10,7 +9,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-// The rows of a plan live under the plan's own URL: /workout-plans/{planId}/items/...
 @Controller
 @RequestMapping("/workout-plans/{planId}/items")
 public class WorkoutPlanItemController {
@@ -31,11 +29,9 @@ public class WorkoutPlanItemController {
         WorkoutPlan plan = workoutPlanService.getWorkoutPlanById(planId);
         if (plan == null) return "redirect:/workout-plans";
 
-        // 3 x 10 is the most common prescription, so it is the starting point
         WorkoutPlanItemForm form = new WorkoutPlanItemForm();
         form.setSets(3);
         form.setReps(10);
-
         model.addAttribute("workoutPlanItemForm", form);
         addFormData(plan, model);
         return "workoutplanitem/create";
@@ -95,7 +91,6 @@ public class WorkoutPlanItemController {
 
         if (!bindingResult.hasErrors()) {
             try {
-                // If the row no longer exists the service returns null, and we simply go back to the plan.
                 itemService.updateItem(planId, itemId, workoutPlanItemForm);
                 return "redirect:/workout-plans/" + planId;
             } catch (FieldValidationException e) {

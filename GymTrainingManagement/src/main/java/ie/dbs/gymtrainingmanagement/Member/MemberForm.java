@@ -4,7 +4,6 @@ import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import java.time.LocalDate;
 
 @Getter
@@ -33,7 +32,6 @@ public class MemberForm {
     @NotNull(message = "A gym must be selected")
     private Long gymId;
 
-    // Optional
     private Long loginId;
 
     private boolean active = true;

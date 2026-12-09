@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.Member;
-
 import ie.dbs.gymtrainingmanagement.Login.Login;
 import ie.dbs.gymtrainingmanagement.Gym.Gym;
 import jakarta.persistence.*;
@@ -40,7 +39,6 @@ public class Member {
     @JoinColumn(name = "gym_id", nullable = false)
     private Gym gym;
 
-    // Optional: a member only needs a login if they will sign in to the system.
     @OneToOne
     @JoinColumn(name = "login_id", unique = true)
     private Login login;

@@ -10,7 +10,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
 import java.time.LocalDate;
 
 @Controller
@@ -50,7 +49,6 @@ public class WorkoutPlanController {
         return "workoutplan/list";
     }
 
-    // The page of one plan, with its exercises
     @GetMapping("/{id}")
     public String showWorkoutPlan(@PathVariable Long id, Model model) {
         WorkoutPlan workoutPlan = workoutPlanService.getWorkoutPlanById(id);
@@ -96,7 +94,6 @@ public class WorkoutPlanController {
         if (!bindingResult.hasErrors()) {
             try {
                 WorkoutPlan plan = workoutPlanService.createWorkoutPlan(workoutPlanForm);
-                // Straight to the plan page, where the exercises are added
                 return "redirect:/workout-plans/" + plan.getId();
             } catch (FieldValidationException e) {
                 bindingResult.rejectValue(e.getField(), "invalid", e.getMessage());
@@ -116,7 +113,6 @@ public class WorkoutPlanController {
 
         if (!bindingResult.hasErrors()) {
             try {
-                // If the plan no longer exists the service returns null, and we go back to the list.
                 WorkoutPlan plan = workoutPlanService.updateWorkoutPlan(id, workoutPlanForm);
                 return plan == null ? "redirect:/workout-plans" : "redirect:/workout-plans/" + id;
             } catch (FieldValidationException e) {

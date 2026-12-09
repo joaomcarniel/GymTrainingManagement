@@ -1,11 +1,9 @@
 package ie.dbs.gymtrainingmanagement.Staff;
-
 import ie.dbs.gymtrainingmanagement.Gym.Gym;
 import ie.dbs.gymtrainingmanagement.Login.Login;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDate;
 
 @Entity
@@ -36,12 +34,10 @@ public class Staff {
     @Column(name = "is_active", nullable = false)
     private boolean active;
 
-    // Optional: the gym where this person works. Empty for head office or people who work at every gym.
     @ManyToOne
     @JoinColumn(name = "gym_id")
     private Gym gym;
 
-    // Optional: a staff member only needs a login if they will sign in to the system.
     @OneToOne
     @JoinColumn(name = "login_id", unique = true)
     private Login login;

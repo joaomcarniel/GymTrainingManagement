@@ -1,10 +1,8 @@
 package ie.dbs.gymtrainingmanagement.Staff;
-
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import java.time.LocalDate;
 
 @Getter
@@ -35,10 +33,8 @@ public class StaffForm {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate hireDate;
 
-    // Optional
     private Long gymId;
 
-    // Optional
     private Long loginId;
 
     private boolean active = true;

@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-
 import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
 import ie.dbs.gymtrainingmanagement.Equipment.MuscleGroup;
 import jakarta.persistence.*;
@@ -26,7 +25,6 @@ public class Exercise {
     @Column(name = "muscle_group", nullable = false, length = 30)
     private MuscleGroup muscleGroup;
 
-    // Optional: bodyweight exercises (push-ups, planks) do not need equipment.
     @ManyToOne
     @JoinColumn(name = "equipment_id")
     private Equipment equipment;

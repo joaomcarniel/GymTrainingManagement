@@ -7,23 +7,19 @@
 <div class="container">
     <main class="main-content mx-auto" style="max-width: 640px;">
         <h1 class="h3 mb-4">Add Login to the System</h1>
-
         <form th:action="@{/logins}" th:object="${loginForm}" method="post">
-
             <div class="mb-3">
                 <label for="userName" class="form-label">User Name</label>
                 <input id="userName" type="text" class="form-control" th:field="*{userName}"
                        th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{userName}"></div>
             </div>
-
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input id="password" type="password" class="form-control" th:field="*{password}"
                        th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{password}"></div>
             </div>
-
             <div class="mb-3">
                 <label for="roleId" class="form-label">Role Id</label>
                 <select id="roleId" class="form-select" th:field="*{roleId}" th:errorclass="is-invalid">

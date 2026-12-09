@@ -1,7 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Gym;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,8 +53,6 @@ public class GymService {
     public boolean deleteGym(Long id) {
         if (!gymRepository.existsById(id)) return false;
         gymRepository.deleteById(id);
-        // Forces the delete now, so a foreign key error (gym still has members or equipment)
-        // is thrown here and the controller can show a message.
         gymRepository.flush();
         return true;
     }

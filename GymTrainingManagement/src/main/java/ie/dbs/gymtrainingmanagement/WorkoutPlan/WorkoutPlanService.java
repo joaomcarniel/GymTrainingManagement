@@ -8,7 +8,6 @@ import ie.dbs.gymtrainingmanagement.WorkoutPlanItem.WorkoutPlanItemRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 public class WorkoutPlanService {
@@ -61,7 +60,6 @@ public class WorkoutPlanService {
         return workoutPlanRepository.save(plan);
     }
 
-    // A plan owns its exercise rows, so they are removed together with it.
     @Transactional
     public boolean deleteWorkoutPlan(Long id) {
         if (!workoutPlanRepository.existsById(id)) return false;

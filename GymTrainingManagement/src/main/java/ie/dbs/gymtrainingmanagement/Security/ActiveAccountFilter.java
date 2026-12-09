@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.Security;
-
 import ie.dbs.gymtrainingmanagement.Login.LoginRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -14,11 +13,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-/**
- * Re-checks the signed-in user against the database on every request.
- * Without this, a user who is deactivated, deleted or given another role would keep
- * the old access until the session times out. Here they are signed out straight away.
- */
 public class ActiveAccountFilter extends OncePerRequestFilter {
 
     private final LoginRepository loginRepository;

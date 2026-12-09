@@ -1,9 +1,7 @@
 package ie.dbs.gymtrainingmanagement.WorkoutPlanItem;
-
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.math.BigDecimal;
 
 @Getter
@@ -23,21 +21,17 @@ public class WorkoutPlanItemForm {
     @Max(value = 100, message = "Reps can be at most 100")
     private Integer reps;
 
-    // Optional
     @DecimalMin(value = "0.0", message = "Weight cannot be negative")
     @Digits(integer = 4, fraction = 2, message = "Weight can have up to 4 digits and 2 decimals")
     private BigDecimal weightKg;
 
-    // Optional
     @Min(value = 0, message = "Rest cannot be negative")
     @Max(value = 1200, message = "Rest can be at most 1200 seconds")
     private Integer restSeconds;
 
-    // Optional
     @Size(max = 30, message = "Day label can have at most 30 characters")
     private String dayLabel;
 
-    // Optional. Empty means "add at the end" when creating, "keep as it is" when editing.
     @Min(value = 1, message = "Order must be at least 1")
     private Integer orderIndex;
 

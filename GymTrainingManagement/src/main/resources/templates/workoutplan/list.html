@@ -3,17 +3,13 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Workout Plans')}"></head>
 <body>
-
 <nav th:replace="~{fragments/layout :: navbar('workoutplans')}"></nav>
-
 <div class="container">
     <main class="main-content">
         <div th:replace="~{fragments/layout :: flash}"></div>
-
         <div class="d-flex flex-column flex-md-row justify-content-between
                     align-items-md-center gap-3 mb-4">
             <h1 class="h3 mb-0">Workout Plans</h1>
-
             <a class="btn btn-primary"
                th:href="${selectedMemberId != null}
                     ? @{/workout-plans/new(memberId=${selectedMemberId})}
@@ -21,8 +17,6 @@
                 Add New Plan
             </a>
         </div>
-
-        <!-- Member filter -->
         <form th:action="@{/workout-plans}"
               method="get"
               class="row g-2 align-items-center mb-3">
@@ -32,15 +26,12 @@
                     Member
                 </label>
             </div>
-
             <div class="col-auto">
                 <select id="memberFilter"
                         name="memberId"
                         class="form-select"
                         onchange="this.form.submit()">
-
                     <option value="">All members</option>
-
                     <option th:each="member : ${members}"
                             th:value="${member.id}"
                             th:text="${member.fullName}"
@@ -48,7 +39,6 @@
                     </option>
                 </select>
             </div>
-
             <noscript>
                 <div class="col-auto">
                     <button type="submit" class="btn btn-outline-secondary">
@@ -57,8 +47,6 @@
                 </div>
             </noscript>
         </form>
-
-        <!-- Workout plans table -->
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
                 <thead>
@@ -70,7 +58,6 @@
                     <th class="text-end">Actions</th>
                 </tr>
                 </thead>
-
                 <tbody>
                 <tr th:each="plan : ${workoutPlans}">
                     <td>
@@ -78,29 +65,23 @@
                            th:text="${plan.name}">
                         </a>
                     </td>
-
                     <td th:text="${plan.member.fullName}"></td>
-
                     <td th:text="${#temporals.format(plan.startDate, 'dd/MM/yyyy')}"></td>
-
                     <td>
                         <span class="badge"
                               th:classappend="${plan.active} ? 'text-bg-success' : 'text-bg-secondary'"
                               th:text="${plan.active} ? 'Active' : 'Inactive'">
                         </span>
                     </td>
-
                     <td class="text-end text-nowrap">
                         <a class="btn btn-sm btn-outline-primary"
                            th:href="@{/workout-plans/{id}(id=${plan.id})}">
                             Open
                         </a>
-
                         <a class="btn btn-sm btn-outline-secondary"
                            th:href="@{/workout-plans/{id}/edit(id=${plan.id})}">
                             Edit
                         </a>
-
                         <form th:action="@{/workout-plans/{id}/delete(id=${plan.id})}"
                               method="post"
                               class="d-inline"
@@ -113,7 +94,6 @@
                         </form>
                     </td>
                 </tr>
-
                 <tr th:if="${#lists.isEmpty(workoutPlans)}">
                     <td colspan="5" class="text-center text-muted py-4">
                         No workout plans found for this selection.
@@ -122,73 +102,53 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Pagination -->
         <div class="d-flex flex-column flex-md-row justify-content-between
                     align-items-center mt-4 gap-3"
              th:if="${workoutPlanPage.totalElements > 0}">
-
             <small class="text-muted"
                    th:text="|Showing ${workoutPlanPage.number * workoutPlanPage.size + 1} to ${workoutPlanPage.number * workoutPlanPage.size + workoutPlanPage.numberOfElements} of ${workoutPlanPage.totalElements} records|">
             </small>
-
             <nav aria-label="Workout plan pagination"
                  th:if="${workoutPlanPage.totalPages > 1}">
-
                 <ul class="pagination mb-0">
-
-                    <!-- Previous -->
                     <li class="page-item"
                         th:classappend="${workoutPlanPage.first} ? 'disabled'">
-
                         <a class="page-link"
                            th:if="${!workoutPlanPage.first}"
                            th:href="@{/workout-plans(page=${workoutPlanPage.number - 1}, memberId=${selectedMemberId})}">
                             Previous
                         </a>
-
                         <span class="page-link"
                               th:if="${workoutPlanPage.first}">
                             Previous
                         </span>
                     </li>
-
-                    <!-- Page numbers -->
                     <li class="page-item"
                         th:each="pageNumber : ${#numbers.sequence(0, workoutPlanPage.totalPages - 1)}"
                         th:classappend="${pageNumber == workoutPlanPage.number} ? 'active'">
-
                         <a class="page-link"
                            th:href="@{/workout-plans(page=${pageNumber}, memberId=${selectedMemberId})}"
                            th:text="${pageNumber + 1}">
                         </a>
                     </li>
-
-                    <!-- Next -->
                     <li class="page-item"
                         th:classappend="${workoutPlanPage.last} ? 'disabled'">
-
                         <a class="page-link"
                            th:if="${!workoutPlanPage.last}"
                            th:href="@{/workout-plans(page=${workoutPlanPage.number + 1}, memberId=${selectedMemberId})}">
                             Next
                         </a>
-
                         <span class="page-link"
                               th:if="${workoutPlanPage.last}">
                             Next
                         </span>
                     </li>
-
                 </ul>
             </nav>
         </div>
-
     </main>
 </div>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <script th:replace="~{fragments/layout :: scripts}"></script>
-
 </body>
 </html>

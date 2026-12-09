@@ -2,7 +2,6 @@ package ie.dbs.gymtrainingmanagement.Staff;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Gym.Gym;
 import ie.dbs.gymtrainingmanagement.Gym.GymRepository;
@@ -10,12 +9,10 @@ import ie.dbs.gymtrainingmanagement.Login.Login;
 import ie.dbs.gymtrainingmanagement.Login.LoginRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
 public class StaffService {
-    // Used instead of null in queries, because no staff member has this id
     private static final long NO_STAFF = -1L;
 
     private final StaffRepository staffRepository;
@@ -60,7 +57,6 @@ public class StaffService {
         return staffRepository.findById(id).orElse(null);
     }
 
-    /** Logins that can still be linked. Pass the staff member being edited, or null when creating. */
     @Transactional(readOnly = true)
     public List<Login> getAvailableLogins(Long staffId) {
         return staffRepository.findAvailableLogins(staffId == null ? NO_STAFF : staffId);
@@ -97,7 +93,6 @@ public class StaffService {
         return true;
     }
 
-    // gymId is optional, so null means "no specific gym".
     private Gym findGym(Long gymId) {
         if (gymId == null) return null;
         return gymRepository.findById(gymId)
@@ -105,7 +100,6 @@ public class StaffService {
                         "gymId", "The selected gym does not exist"));
     }
 
-    // loginId is optional, so null means "no login".
     private Login findLogin(Long loginId, long currentStaffId) {
         if (loginId == null) return null;
 

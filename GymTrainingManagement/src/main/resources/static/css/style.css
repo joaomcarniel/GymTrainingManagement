@@ -64,11 +64,6 @@ body {
     color: #adb5bd;
 }
 
-/* =========================================
-   MEMBER DASHBOARD
-========================================= */
-
-/* Welcome banner */
 .dashboard-welcome {
     background: linear-gradient(125deg, #1b1f23 0%, #2c3136 60%, #3a2718 100%);
     color: #FFFFFF;
@@ -127,7 +122,6 @@ body {
     backdrop-filter: blur(4px);
 }
 
-/* Statistics cards */
 .dashboard-stat-card {
     background-color: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.05);
@@ -175,7 +169,6 @@ body {
     margin-top: 6px;
 }
 
-/* Dashboard section headings & pills */
 .dashboard-section-title {
     font-weight: 750;
     color: #212529;
@@ -207,7 +200,6 @@ body {
     font-weight: 600;
 }
 
-/* Workout plan cards */
 .dashboard-plan-card {
     background-color: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.06);
@@ -254,7 +246,6 @@ body {
     font-size: 0.88rem;
 }
 
-/* Workout table */
 .dashboard-workout-table {
     margin-bottom: 0;
     vertical-align: middle;
@@ -317,7 +308,6 @@ body {
     white-space: nowrap;
 }
 
-/* Empty states */
 .dashboard-empty-state {
     background-color: #FFFFFF;
     border: 2px dashed #dee2e6;
@@ -333,7 +323,6 @@ body {
     margin-bottom: 14px;
 }
 
-/* Responsive overrides */
 @media (max-width: 768px) {
     .main-content {
         padding: 18px;

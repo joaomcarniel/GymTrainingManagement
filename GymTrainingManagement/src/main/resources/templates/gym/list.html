@@ -37,7 +37,6 @@
                     <td th:text="${gym.name}"></td>
                     <td th:text="${gym.address?.fullAddress}"></td>
                     <td th:text="${#strings.isEmpty(gym.phone) ? '-' : gym.phone}"></td>
-
                     <td class="text-end" th:if="${isAdmin}">
                         <a class="btn btn-sm btn-outline-secondary"
                            th:href="@{/gyms/{id}/edit(id=${gym.id})}">
@@ -55,7 +54,6 @@
                         </form>
                     </td>
                 </tr>
-
                 <tr th:if="${#lists.isEmpty(gyms)}">
                     <td th:colspan="${isAdmin} ? 5 : 4"
                         class="text-center text-muted"
@@ -65,24 +63,17 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Pagination -->
         <div class="d-flex flex-column flex-md-row justify-content-between
                     align-items-center mt-4 gap-3"
              th:if="${gymPage.totalElements > 0}">
-
             <small class="text-muted"
                    th:text="|Showing ${gymPage.number * gymPage.size + 1}
                    to ${gymPage.number * gymPage.size + gymPage.numberOfElements}
                    of ${gymPage.totalElements} gyms|">
             </small>
-
             <nav aria-label="Gym pagination"
                  th:if="${gymPage.totalPages > 1}">
-
                 <ul class="pagination mb-0">
-
-                    <!-- Previous -->
                     <li class="page-item"
                         th:classappend="${gymPage.first} ? 'disabled'">
 
@@ -97,8 +88,6 @@
                             Previous
                         </span>
                     </li>
-
-                    <!-- Page numbers -->
                     <li class="page-item"
                         th:each="pageNumber : ${#numbers.sequence(0, gymPage.totalPages - 1)}"
                         th:classappend="${pageNumber == gymPage.number} ? 'active'">
@@ -108,8 +97,6 @@
                            th:text="${pageNumber + 1}">
                         </a>
                     </li>
-
-                    <!-- Next -->
                     <li class="page-item"
                         th:classappend="${gymPage.last} ? 'disabled'">
 
@@ -118,24 +105,18 @@
                            th:href="@{/gyms(page=${gymPage.number + 1})}">
                             Next
                         </a>
-
                         <span class="page-link"
                               th:if="${gymPage.last}">
                             Next
                         </span>
                     </li>
-
                 </ul>
             </nav>
         </div>
-
     </main>
 </div>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
-
 <script th:replace="~{fragments/layout :: scripts}"></script>
-
 </body>
 </html>
 ```

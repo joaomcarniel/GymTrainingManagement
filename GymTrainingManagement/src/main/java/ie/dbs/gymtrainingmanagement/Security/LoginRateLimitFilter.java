@@ -1,17 +1,11 @@
 package ie.dbs.gymtrainingmanagement.Security;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
 
-/**
- * Runs before Spring checks the password. When too many attempts have failed,
- * the request is turned away without touching the database or BCrypt.
- */
 public class LoginRateLimitFilter extends OncePerRequestFilter {
 
     private final LoginAttemptService attempts;

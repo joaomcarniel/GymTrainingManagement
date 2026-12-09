@@ -11,8 +11,6 @@
         <form th:action="@{/gym-equipment/{id}(id=${gymEquipmentId})}" th:object="${gymEquipmentForm}"
               method="post">
 
-            <!-- Gym and equipment cannot change here. The hidden fields only keep the form valid,
-                 the service ignores them on update. -->
             <input type="hidden" th:field="*{gymId}">
             <input type="hidden" th:field="*{equipmentId}">
 
@@ -44,13 +42,11 @@
                     <div class="invalid-feedback" th:errors="*{condition}"></div>
                 </div>
             </div>
-
             <button type="submit" class="btn btn-primary">Update</button>
             <a class="btn btn-link" th:href="@{/gym-equipment}">Back to Gym Equipment</a>
         </form>
     </main>
 </div>
-
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <script th:replace="~{fragments/layout :: scripts}"></script>
 </body>

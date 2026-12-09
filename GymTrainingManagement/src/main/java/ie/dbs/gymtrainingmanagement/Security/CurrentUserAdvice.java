@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.Security;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -7,13 +6,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-/**
- * Gives every page what the navbar and the buttons need:
- *  currentUserName - who is signed in (null when nobody is)
- *  isAdmin         - the admin role
- *  canManage       - admin or staff (members, exercises, workout plans)
- *  isMember        - the member role (sees the dashboard)
- */
 @ControllerAdvice
 public class CurrentUserAdvice {
 

@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.WorkoutPlanItem;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Exercise.Exercise;
 import ie.dbs.gymtrainingmanagement.Exercise.ExerciseRepository;
@@ -7,7 +6,6 @@ import ie.dbs.gymtrainingmanagement.WorkoutPlan.WorkoutPlan;
 import ie.dbs.gymtrainingmanagement.WorkoutPlan.WorkoutPlanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
@@ -24,7 +22,6 @@ public class WorkoutPlanItemService {
         this.exerciseRepository = exerciseRepository;
     }
 
-    /** Returns null when the plan does not exist. */
     @Transactional
     public WorkoutPlanItem createItem(Long planId, WorkoutPlanItemForm form) {
         WorkoutPlan plan = workoutPlanRepository.findById(planId).orElse(null);
@@ -47,7 +44,6 @@ public class WorkoutPlanItemService {
         return itemRepository.findByPlanIdWithDetails(planId);
     }
 
-    /** Returns null when the row does not exist or belongs to another plan. */
     @Transactional(readOnly = true)
     public WorkoutPlanItem getItemById(Long planId, Long itemId) {
         WorkoutPlanItem item = itemRepository.findById(itemId).orElse(null);

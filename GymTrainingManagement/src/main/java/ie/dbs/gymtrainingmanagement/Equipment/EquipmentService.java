@@ -1,12 +1,10 @@
 package ie.dbs.gymtrainingmanagement.Equipment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import ie.dbs.gymtrainingmanagement.Storage.ImageStorageService;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
@@ -22,7 +20,6 @@ public class EquipmentService {
 
     @Transactional
     public Equipment createEquipment(EquipmentForm form) {
-        // Throws InvalidImageException before anything is saved if the file is not valid.
         String imagePath = imageStorageService.Store(form.getImage());
 
         Equipment equipment = new Equipment(
@@ -70,13 +67,10 @@ public class EquipmentService {
         if (equipment == null) return false;
 
         equipmentRepository.delete(equipment);
-        // Forces the delete now: if the equipment is still used by a gym, the exception happens here,
-        // before the image file is removed.
         equipmentRepository.flush();
         imageStorageService.Delete(equipment.getImagePath());
         return true;
     }
-
     private String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }

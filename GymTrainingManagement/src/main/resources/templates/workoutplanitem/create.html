@@ -9,10 +9,8 @@
         <p class="text-muted mb-4">
             <span th:text="${workoutPlan.name}"></span> &middot; <span th:text="${workoutPlan.member.fullName}"></span>
         </p>
-
         <form th:action="@{/workout-plans/{planId}/items(planId=${workoutPlan.id})}"
               th:object="${workoutPlanItemForm}" method="post">
-
             <div class="mb-3">
                 <label for="exerciseId" class="form-label">Exercise</label>
                 <select id="exerciseId" class="form-select" th:field="*{exerciseId}" th:errorclass="is-invalid">
@@ -26,7 +24,6 @@
                     Not in the list? <a th:href="@{/exercises/new}" target="_blank">Create the exercise</a> and reload this page.
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-6 col-md-3 mb-3">
                     <label for="sets" class="form-label">Sets</label>
@@ -53,7 +50,6 @@
                     <div class="invalid-feedback" th:errors="*{restSeconds}"></div>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-md-8 mb-3">
                     <label for="dayLabel" class="form-label">Day</label>
@@ -69,7 +65,6 @@
                     <div class="form-text">Empty = at the end.</div>
                 </div>
             </div>
-
             <button type="submit" class="btn btn-primary">Save</button>
             <a class="btn btn-link" th:href="@{/workout-plans/{id}(id=${workoutPlan.id})}">Back to Plan</a>
         </form>

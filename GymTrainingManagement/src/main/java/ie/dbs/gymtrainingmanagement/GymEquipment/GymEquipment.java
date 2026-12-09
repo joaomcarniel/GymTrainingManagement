@@ -6,10 +6,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-/**
- * Join between Gym and Equipment that also carries data:
- * how many units the gym has and in which condition.
- */
 @Entity
 @Table(name = "gym_equipments",
         uniqueConstraints = @UniqueConstraint(

@@ -5,7 +5,6 @@ import ie.dbs.gymtrainingmanagement.WorkoutPlanItem.WorkoutPlanItem;
 
 import java.util.List;
 
-/** One workout plan together with its exercise rows, ready to show on the dashboard. */
 public class PlanView {
     private final WorkoutPlan plan;
     private final List<WorkoutPlanItem> items;

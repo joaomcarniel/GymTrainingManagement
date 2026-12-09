@@ -1,5 +1,4 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-
 import ie.dbs.gymtrainingmanagement.Equipment.MuscleGroup;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,7 +18,6 @@ public class ExerciseForm {
     @NotNull(message = "A muscle group must be selected")
     private MuscleGroup muscleGroup;
 
-    // Optional
     private Long equipmentId;
 
     @Size(max = 500, message = "Description can have at most 500 characters")

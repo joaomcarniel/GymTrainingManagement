@@ -2,7 +2,6 @@ package ie.dbs.gymtrainingmanagement.Gym;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -24,16 +23,12 @@ public class GymController {
     public String listGyms(
             @RequestParam(defaultValue = "0") int page,
             Model model) {
-
         page = Math.max(0, page);
-
         Page<Gym> gymPage = gymService.getGyms(
                 PageRequest.of(page, 10, Sort.by("name").ascending())
         );
-
         model.addAttribute("gyms", gymPage.getContent());
         model.addAttribute("gymPage", gymPage);
-
         return "gym/list";
     }
 
@@ -47,7 +42,6 @@ public class GymController {
     public String showEditForm(@PathVariable Long id, Model model) {
         Gym gym = gymService.getGymById(id);
         if (gym == null) return "redirect:/gyms";
-
         Address address = gym.getAddress() != null ? gym.getAddress() : new Address();
         GymForm gymForm = new GymForm(
                 gym.getName(), gym.getPhone(), address.getStreet(),
@@ -66,7 +60,6 @@ public class GymController {
         if (bindingResult.hasErrors()) {
             return "gym/create";
         }
-
         gymService.createGym(gymForm);
         return "redirect:/gyms";
     }
@@ -82,8 +75,6 @@ public class GymController {
             model.addAttribute("gymId", id);
             return "gym/edit";
         }
-
-        // If the gym no longer exists the service returns null, and we simply go back to the list.
         gymService.updateGym(id, gymForm);
         return "redirect:/gyms";
     }

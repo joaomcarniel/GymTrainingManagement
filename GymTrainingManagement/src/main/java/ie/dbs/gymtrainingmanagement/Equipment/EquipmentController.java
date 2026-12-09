@@ -2,7 +2,6 @@ package ie.dbs.gymtrainingmanagement.Equipment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-
 import ie.dbs.gymtrainingmanagement.Storage.InvalidImageException;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -110,7 +109,6 @@ public class EquipmentController {
         return "redirect:/equipment";
     }
 
-    // Re-adds what the edit page needs when we have to show it again after an error.
     private String prepareEditView(Long id, Model model) {
         Equipment equipment = equipmentService.getEquipmentById(id);
         if (equipment == null) return "redirect:/equipment";

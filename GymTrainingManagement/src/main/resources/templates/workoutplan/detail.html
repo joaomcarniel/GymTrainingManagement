@@ -3,11 +3,9 @@
 <head th:replace="~{fragments/layout :: head('Workout Plan')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('workoutplans')}"></nav>
-
 <div class="container">
     <main class="main-content mx-auto" style="max-width: 640px;">
         <div th:replace="~{fragments/layout :: flash}"></div>
-
         <div class="d-flex justify-content-between align-items-start mb-4">
             <div>
                 <h1 class="h3 mb-1">
@@ -29,13 +27,11 @@
                 <a class="btn btn-link" th:href="@{/workout-plans(memberId=${workoutPlan.member.id})}">Back to Plans</a>
             </div>
         </div>
-
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h5 mb-0">Exercises</h2>
             <a class="btn btn-primary"
                th:href="@{/workout-plans/{id}/items/new(id=${workoutPlan.id})}">Add Exercise</a>
         </div>
-
         <table class="table table-striped table-hover align-middle">
             <thead>
             <tr>

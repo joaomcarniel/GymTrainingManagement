@@ -3,14 +3,11 @@
 <head th:replace="~{fragments/layout :: head('Edit Workout Plan')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('workoutplans')}"></nav>
-
 <div class="container">
     <main class="main-content mx-auto" style="max-width: 640px;">
         <h1 class="h3 mb-4">Edit Workout Plan</h1>
-
         <form th:action="@{/workout-plans/{id}(id=${workoutPlanId})}" th:object="${workoutPlanForm}"
               method="post">
-
             <div class="mb-3">
                 <label for="memberId" class="form-label">Member</label>
                 <select id="memberId" class="form-select" th:field="*{memberId}" th:errorclass="is-invalid">
@@ -21,14 +18,12 @@
                 </select>
                 <div class="invalid-feedback" th:errors="*{memberId}"></div>
             </div>
-
             <div class="mb-3">
                 <label for="name" class="form-label">Plan Name</label>
                 <input id="name" type="text" class="form-control" th:field="*{name}"
                        th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
-
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="startDate" class="form-label">Start Date</label>
@@ -45,20 +40,17 @@
                     <div class="invalid-feedback" th:errors="*{active}"></div>
                 </div>
             </div>
-
             <div class="mb-3">
                 <label for="notes" class="form-label">Notes</label>
                 <textarea id="notes" rows="3" class="form-control" th:field="*{notes}"
                           th:errorclass="is-invalid"></textarea>
                 <div class="invalid-feedback" th:errors="*{notes}"></div>
             </div>
-
             <button type="submit" class="btn btn-primary">Update</button>
             <a class="btn btn-link" th:href="@{/workout-plans/{id}(id=${workoutPlanId})}">Back to Plan</a>
         </form>
     </main>
 </div>
-
 <script th:replace="~{fragments/layout :: scripts}"></script>
 </body>
 </html>

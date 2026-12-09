@@ -1,6 +1,5 @@
 
 package ie.dbs.gymtrainingmanagement.Login;
-
 import ie.dbs.gymtrainingmanagement.Role.Role;
 import jakarta.persistence.*;
 import lombok.Getter;

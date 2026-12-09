@@ -3,20 +3,16 @@
 <head th:replace="~{fragments/layout :: head('Edit Staff Member')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('staff')}"></nav>
-
 <div class="container">
     <main class="main-content mx-auto" style="max-width: 640px;">
         <h1 class="h3 mb-4">Edit Staff Member</h1>
-
         <form th:action="@{/staff/{id}(id=${staffId})}" th:object="${staffForm}" method="post">
-
             <div class="mb-3">
                 <label for="fullName" class="form-label">Full Name</label>
                 <input id="fullName" type="text" class="form-control" th:field="*{fullName}"
                        th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{fullName}"></div>
             </div>
-
             <div class="row">
                 <div class="col-md-7 mb-3">
                     <label for="email" class="form-label">Email</label>
@@ -31,7 +27,6 @@
                     <div class="invalid-feedback" th:errors="*{phone}"></div>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-md-7 mb-3">
                     <label for="jobTitle" class="form-label">Job Title</label>
@@ -46,7 +41,6 @@
                     <div class="invalid-feedback" th:errors="*{hireDate}"></div>
                 </div>
             </div>
-
             <div class="mb-3">
                 <label for="gymId" class="form-label">Gym</label>
                 <select id="gymId" class="form-select" th:field="*{gymId}" th:errorclass="is-invalid">
@@ -58,7 +52,6 @@
                 <div class="invalid-feedback" th:errors="*{gymId}"></div>
                 <div class="form-text">Optional. The gym where this person works.</div>
             </div>
-
             <div class="mb-3">
                 <label for="loginId" class="form-label">Login</label>
                 <select id="loginId" class="form-select" th:field="*{loginId}" th:errorclass="is-invalid">
@@ -70,7 +63,6 @@
                 <div class="invalid-feedback" th:errors="*{loginId}"></div>
                 <div class="form-text">Optional. Only logins not linked to a member or another staff member are listed.</div>
             </div>
-
             <div class="mb-3">
                 <label for="active" class="form-label">Is Active</label>
                 <select id="active" class="form-select" th:field="*{active}" th:errorclass="is-invalid">
@@ -79,7 +71,6 @@
                 </select>
                 <div class="invalid-feedback" th:errors="*{active}"></div>
             </div>
-
             <button type="submit" class="btn btn-primary">Update</button>
             <a class="btn btn-link" th:href="@{/staff}">Back to Staff</a>
         </form>

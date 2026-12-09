@@ -19,7 +19,6 @@ public enum EquipmentCondition {
         return label;
     }
 
-    // Bootstrap class used by the badge in the list page
     public String getBadgeClass() {
         return badgeClass;
     }

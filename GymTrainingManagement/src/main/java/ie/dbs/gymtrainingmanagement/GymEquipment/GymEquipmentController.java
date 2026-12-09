@@ -2,7 +2,6 @@ package ie.dbs.gymtrainingmanagement.GymEquipment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentService;
 import ie.dbs.gymtrainingmanagement.Gym.GymService;
@@ -32,20 +31,15 @@ public class GymEquipmentController {
             @RequestParam(required = false) Long gymId,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
-
         page = Math.max(0, page);
-
         Page<GymEquipment> gymEquipmentPage = gymEquipmentService.getGymEquipment(
                 gymId,
                 PageRequest.of(page, 10, Sort.by("id").descending())
         );
-
         model.addAttribute("gymEquipmentList", gymEquipmentPage.getContent());
         model.addAttribute("gymEquipmentPage", gymEquipmentPage);
-
         model.addAttribute("gyms", gymService.getAllGyms());
         model.addAttribute("selectedGymId", gymId);
-
         return "gymequipment/list";
     }
 
@@ -54,7 +48,6 @@ public class GymEquipmentController {
         GymEquipmentForm form = new GymEquipmentForm();
         form.setGymId(gymId);
         form.setQuantity(1);
-
         model.addAttribute("gymEquipmentForm", form);
         addFormData(model);
         return "gymequipment/create";
@@ -64,7 +57,6 @@ public class GymEquipmentController {
     public String showEditForm(@PathVariable Long id, Model model) {
         GymEquipment gymEquipment = gymEquipmentService.getGymEquipmentById(id);
         if (gymEquipment == null) return "redirect:/gym-equipment";
-
         GymEquipmentForm form = new GymEquipmentForm(
                 gymEquipment.getGym().getId(), gymEquipment.getEquipment().getId(),
                 gymEquipment.getQuantity(), gymEquipment.getCondition());
@@ -83,7 +75,6 @@ public class GymEquipmentController {
         if (!bindingResult.hasErrors()) {
             try {
                 gymEquipmentService.createGymEquipment(gymEquipmentForm);
-                // Back to the list of the same gym, handy when adding several machines in a row
                 return "redirect:/gym-equipment?gymId=" + gymEquipmentForm.getGymId();
             } catch (FieldValidationException e) {
                 bindingResult.rejectValue(e.getField(), "invalid", e.getMessage());
@@ -105,7 +96,6 @@ public class GymEquipmentController {
             return prepareEditView(id, model);
         }
 
-        // If the record no longer exists the service returns null, and we simply go back to the list.
         gymEquipmentService.updateGymEquipment(id, gymEquipmentForm);
         return "redirect:/gym-equipment";
     }
@@ -129,7 +119,6 @@ public class GymEquipmentController {
         model.addAttribute("conditions", EquipmentCondition.values());
     }
 
-    // Re-adds what the edit page needs when we have to show it again after an error.
     private String prepareEditView(Long id, Model model) {
         GymEquipment gymEquipment = gymEquipmentService.getGymEquipmentById(id);
         if (gymEquipment == null) return "redirect:/gym-equipment";

@@ -1,22 +1,13 @@
 package ie.dbs.gymtrainingmanagement.Security;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-/**
- * Brute-force protection. Counts failed sign-ins in memory and blocks further
- * attempts for a while:
- *  - 5 failures for the same user name from the same IP address, or
- *  - 30 failures from one IP address (any user name).
- * The counters live in memory, so they reset when the application restarts.
- */
 @Service
 public class LoginAttemptService {
 
@@ -75,7 +66,6 @@ public class LoginAttemptService {
         return n.length() > 100 ? n.substring(0, 100) : n;
     }
 
-    /** Keeps log lines readable and stops a typed user name from forging log entries. */
     private static String printable(String username) {
         return normalise(username).replaceAll("[^\\p{L}\\p{N}._@+-]", "?");
     }

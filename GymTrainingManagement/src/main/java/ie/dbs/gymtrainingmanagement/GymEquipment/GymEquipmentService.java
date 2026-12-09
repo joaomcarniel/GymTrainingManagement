@@ -1,7 +1,6 @@
 package ie.dbs.gymtrainingmanagement.GymEquipment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentRepository;
@@ -64,7 +63,6 @@ public class GymEquipmentService {
         return gymEquipmentRepository.findById(id).orElse(null);
     }
 
-    // Only quantity and condition can change. To move equipment to another gym, delete and create again.
     @Transactional
     public GymEquipment updateGymEquipment(Long id, GymEquipmentForm form) {
         GymEquipment gymEquipment = gymEquipmentRepository.findById(id).orElse(null);
