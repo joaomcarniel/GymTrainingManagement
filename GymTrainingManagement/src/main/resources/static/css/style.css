@@ -1,15 +1,16 @@
 body {
     background-color: #F58220;
     min-height: 100vh;
+    color: #212529;
 }
 
 .main-content {
-    background-color: #FFFFFF;
-    border-radius: 20px;
-    padding: 30px;
+    background-color: #f8f9fa;
+    border-radius: 22px;
+    padding: 32px;
     margin: 25px auto;
     min-height: 75vh;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
 }
 
 .custom-navbar {
@@ -63,23 +64,319 @@ body {
     color: #adb5bd;
 }
 
+/* =========================================
+   MEMBER DASHBOARD
+========================================= */
 
+/* Welcome banner */
+.dashboard-welcome {
+    background: linear-gradient(125deg, #1b1f23 0%, #2c3136 60%, #3a2718 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(33, 37, 41, 0.18);
+}
+
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 36px solid rgba(245, 130, 32, 0.16);
+    border-radius: 50%;
+    right: -60px;
+    top: -90px;
+    pointer-events: none;
+}
+
+.dashboard-eyebrow {
+    color: #ff9d47;
+    letter-spacing: 1.6px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-welcome h1 {
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-welcome .welcome-details {
+    color: #ced4da;
+    font-size: 0.92rem;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-welcome .member-status {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(25, 135, 84, 0.18);
+    color: #75e0a7;
+    border: 1px solid rgba(117, 224, 167, 0.35);
+    border-radius: 50px;
+    padding: 7px 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+/* Statistics cards */
+.dashboard-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 18px;
+    height: 100%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.09);
+    border-color: rgba(245, 130, 32, 0.35);
+}
+
+.dashboard-stat-card .card-body {
+    padding: 22px 24px;
+}
+
+.dashboard-stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background-color: #fff0e2;
+    color: #F58220;
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+}
+
+.dashboard-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #212529;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-stat-label {
+    color: #6c757d;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+/* Dashboard section headings & pills */
+.dashboard-section-title {
+    font-weight: 750;
+    color: #212529;
+    letter-spacing: -0.01em;
+}
+
+.dashboard-section-subtitle {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.dashboard-count-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: #FFFFFF;
+    color: #212529;
+    border: 1px solid #e9ecef;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-badge-active {
+    background-color: #e6f7ee;
+    color: #157347;
+    border: 1px solid rgba(21, 115, 71, 0.2);
+    font-weight: 600;
+}
+
+/* Workout plan cards */
+.dashboard-plan-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-plan-header {
+    padding: 22px 26px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #f0f1f3;
+}
+
+.dashboard-plan-title {
+    font-size: 1.2rem;
+    font-weight: 750;
+    color: #212529;
+}
+
+.dashboard-plan-date {
+    color: #6c757d;
+    font-size: 0.86rem;
+}
+
+.dashboard-plan-body {
+    padding: 24px 26px;
+}
+
+.dashboard-plan-notes {
+    background-color: #fff8f1;
+    border-left: 4px solid #F58220;
+    padding: 14px 18px;
+    border-radius: 10px;
+    color: #495057;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+}
+
+.dashboard-notes-title {
+    color: #c8640d;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+/* Workout table */
+.dashboard-workout-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.dashboard-workout-table thead th {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    padding: 13px 14px;
+    border-bottom: 1px solid #e9ecef;
+    white-space: nowrap;
+}
+
+.dashboard-workout-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.dashboard-workout-table tbody tr:hover {
+    background-color: #fffaf5;
+}
+
+.dashboard-workout-table tbody td {
+    padding: 14px 14px;
+    border-color: #f1f3f5;
+}
+
+.dashboard-workout-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-day-pill {
+    display: inline-block;
+    background-color: #f1f3f5;
+    color: #343a40;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.dashboard-exercise-name {
+    font-weight: 650;
+    color: #212529;
+}
+
+.dashboard-exercise-muscle {
+    color: #6c757d;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.dashboard-exercise-value {
+    font-weight: 650;
+    color: #212529;
+    white-space: nowrap;
+}
+
+/* Empty states */
+.dashboard-empty-state {
+    background-color: #FFFFFF;
+    border: 2px dashed #dee2e6;
+    border-radius: 18px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.dashboard-empty-state .empty-icon {
+    font-size: 2.5rem;
+    color: #F58220;
+    margin-bottom: 14px;
+}
+
+/* Responsive overrides */
 @media (max-width: 768px) {
     .main-content {
         padding: 18px;
         margin: 15px auto;
-        border-radius: 15px;
+        border-radius: 16px;
     }
+
     .custom-navbar {
         width: calc(100% - 30px);
         margin-top: 15px;
         border-radius: 25px;
         padding: 10px 18px;
     }
+
     .custom-footer {
         width: calc(100% - 30px);
         margin: 15px auto;
         border-radius: 25px;
         padding: 15px 18px;
+    }
+
+    .dashboard-welcome {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .dashboard-welcome::after {
+        width: 150px;
+        height: 150px;
+        right: -65px;
+        top: -65px;
+    }
+
+    .dashboard-stat-card .card-body {
+        padding: 18px;
+    }
+
+    .dashboard-stat-number {
+        font-size: 1.7rem;
+    }
+
+    .dashboard-plan-header,
+    .dashboard-plan-body {
+        padding: 18px;
     }
 }

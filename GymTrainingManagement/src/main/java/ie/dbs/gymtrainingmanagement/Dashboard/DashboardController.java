@@ -1,4 +1,6 @@
 package ie.dbs.gymtrainingmanagement.Dashboard;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 import ie.dbs.gymtrainingmanagement.Member.Member;
 import ie.dbs.gymtrainingmanagement.Security.SecurityRoles;
@@ -21,26 +23,46 @@ public class DashboardController {
         this.memberRole = memberRole;
     }
 
-    /** First page after signing in: members go to their dashboard, everyone else to the gyms list. */
     @GetMapping("/")
     public String home() {
         return SecurityRoles.currentUserHasRole(memberRole) ? "redirect:/dashboard" : "redirect:/gyms";
     }
 
-    /**
-     * The member's own workout plans. It is built from the signed-in user name only, never from an id in the URL,
-     * so nobody can open another member's plans. Only the member role may open it (see SecurityConfig).
-     */
     @GetMapping("/dashboard")
     public String dashboard(Principal principal, Model model) {
+
         Member member = dashboardService.findMemberByUserName(principal.getName());
+
         model.addAttribute("member", member);
 
         if (member != null) {
+
             List<PlanView> plans = dashboardService.getPlans(member.getId());
+
+            model.addAttribute("totalPlanCount", plans.size());
+
+            long activePlanCount = plans.stream()
+                    .filter(v -> v.getPlan().isActive())
+                    .count();
+
+            model.addAttribute("activePlanCount", activePlanCount);
+
+            int totalExerciseCount = plans.stream()
+                    .mapToInt(v -> v.getItems().size())
+                    .sum();
+
+            model.addAttribute("totalExerciseCount", totalExerciseCount);
+
+            long membershipDays = ChronoUnit.DAYS.between(
+                    member.getRegistrationDate(),
+                    LocalDate.now()
+            );
+
+            model.addAttribute("membershipDays", Math.max(0, membershipDays));
+
             model.addAttribute("plans", plans);
-            model.addAttribute("activePlanCount", plans.stream().filter(v -> v.getPlan().isActive()).count());
         }
+
         return "dashboard/index";
     }
 }
