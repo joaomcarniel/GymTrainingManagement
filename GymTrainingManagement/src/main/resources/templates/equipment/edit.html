@@ -8,7 +8,7 @@
 
         <h1 class="h3 mb-4">Edit Equipment</h1>
 
-        <form th:action="@{/equipments/{id}(id=${equipmentId})}" th:object="${equipmentForm}"
+        <form th:action="@{/equipment/{id}(id=${equipmentId})}" th:object="${equipmentForm}"
               method="post" enctype="multipart/form-data">
 
             <div class="mb-3">
@@ -47,15 +47,17 @@
                 <p th:unless="${currentImage != null}" class="text-muted">No image uploaded yet.</p>
 
                 <label for="image" class="form-label d-block">Upload a New Image (replaces the current one)</label>
-                <input id="image" type="file" name="image" class="form-control"
+                <input id="image" type="file"
+                       th:field="*{image}"
+                       class="form-control"
                        accept="image/png,image/jpeg,image/webp"
-                       th:classappend="${#fields.hasErrors('image')} ? 'is-invalid'">
+                       th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{image}"></div>
                 <div class="form-text">JPG, PNG or WEBP, up to 5 MB. Leave empty to keep the current image.</div>
             </div>
 
             <button type="submit" class="btn btn-primary">Update</button>
-            <a class="btn btn-link" th:href="@{/equipments}">Back to Equipment</a>
+            <a class="btn btn-link" th:href="@{/equipment}">Back to Equipment</a>
         </form>
     </main>
 </div>

@@ -8,9 +8,10 @@
     <main class="main-content" style="max-width: 640px;">
         <h1 class="h3 mb-4">Create Equipment</h1>
 
-        <form th:action="@{/equipments}" th:object="${equipmentForm}" method="post"
+        <form th:action="@{/equipment}"
+              th:object="${equipmentForm}"
+              method="post"
               enctype="multipart/form-data">
-
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
                 <input id="name" type="text" class="form-control" th:field="*{name}"
@@ -39,15 +40,17 @@
 
             <div class="mb-3">
                 <label for="image" class="form-label">Image</label>
-                <input id="image" type="file" name="image" class="form-control"
+                <input id="image" type="file"
+                       th:field="*{image}"
+                       class="form-control"
                        accept="image/png,image/jpeg,image/webp"
-                       th:classappend="${#fields.hasErrors('image')} ? 'is-invalid'">
+                       th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{image}"></div>
                 <div class="form-text">JPG, PNG or WEBP, up to 5 MB.</div>
             </div>
 
             <button type="submit" class="btn btn-primary">Save</button>
-            <a class="btn btn-link" th:href="@{/equipments}">Back to Equipment</a>
+            <a class="btn btn-link" th:href="@{/equipment}">Back to Equipment</a>
         </form>
     </main>
 </div>
