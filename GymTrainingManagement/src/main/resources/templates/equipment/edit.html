@@ -5,19 +5,15 @@
 <nav th:replace="~{fragments/layout :: navbar('equipment')}"></nav>
 <div class="container">
     <main class="main-content"style="max-width: 640px;">
-
         <h1 class="h3 mb-4">Edit Equipment</h1>
-
         <form th:action="@{/equipment/{id}(id=${equipmentId})}" th:object="${equipmentForm}"
               method="post" enctype="multipart/form-data">
-
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
                 <input id="name" type="text" class="form-control" th:field="*{name}"
                        th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
-
             <div class="mb-3">
                 <label for="muscleGroup" class="form-label">Muscle Group</label>
                 <select id="muscleGroup" class="form-select" th:field="*{muscleGroup}"
@@ -29,14 +25,12 @@
                 </select>
                 <div class="invalid-feedback" th:errors="*{muscleGroup}"></div>
             </div>
-
             <div class="mb-3">
                 <label for="description" class="form-label">Description</label>
                 <textarea id="description" rows="3" class="form-control" th:field="*{description}"
                           th:errorclass="is-invalid"></textarea>
                 <div class="invalid-feedback" th:errors="*{description}"></div>
             </div>
-
             <div class="mb-3">
                 <label class="form-label d-block">Current Image</label>
                 <img th:if="${currentImage != null}"
@@ -45,7 +39,6 @@
                      class="rounded border mb-2"
                      style="max-width: 200px; max-height: 200px; object-fit: cover;">
                 <p th:unless="${currentImage != null}" class="text-muted">No image uploaded yet.</p>
-
                 <label for="image" class="form-label d-block">Upload a New Image (replaces the current one)</label>
                 <input id="image" type="file"
                        th:field="*{image}"
@@ -55,7 +48,6 @@
                 <div class="invalid-feedback" th:errors="*{image}"></div>
                 <div class="form-text">JPG, PNG or WEBP, up to 5 MB. Leave empty to keep the current image.</div>
             </div>
-
             <button type="submit" class="btn btn-primary">Update</button>
             <a class="btn btn-link" th:href="@{/equipment}">Back to Equipment</a>
         </form>
