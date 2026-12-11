@@ -11,6 +11,11 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import ie.dbs.gymtrainingmanagement.WorkoutPlanItem.WorkoutPlanItem;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/workout-plans")
@@ -49,13 +54,27 @@ public class WorkoutPlanController {
         return "workoutplan/list";
     }
 
+
     @GetMapping("/{id}")
-    public String showWorkoutPlan(@PathVariable Long id, Model model) {
+    public String showWorkoutPlan(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
+
         WorkoutPlan workoutPlan = workoutPlanService.getWorkoutPlanById(id);
         if (workoutPlan == null) return "redirect:/workout-plans";
 
+        page = Math.max(0, page);
+
+        Page<WorkoutPlanItem> itemPage = workoutPlanItemService.getItems(
+                id,
+                PageRequest.of(page, 10)
+        );
+
         model.addAttribute("workoutPlan", workoutPlan);
-        model.addAttribute("items", workoutPlanItemService.getItems(id));
+        model.addAttribute("items", itemPage.getContent());
+        model.addAttribute("itemPage", itemPage);
+
         return "workoutplan/detail";
     }
 

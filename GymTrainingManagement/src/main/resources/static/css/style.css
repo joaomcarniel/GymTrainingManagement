@@ -1,6 +1,6 @@
 body {
-    background-color: #F58220;
-    min-height: 100vh;
+    background: #DE9354;
+    min-height: 10vh;
     color: #212529;
 }
 
@@ -36,7 +36,7 @@ body {
 }
 
 .custom-footer a {
-    color: #F58220;
+    color: #DE9354;
     text-decoration: none;
 }
 
@@ -45,7 +45,7 @@ body {
 }
 
 .pagination .page-link {
-    color: #F58220;
+    color: #DE9354;
     border-color: #dee2e6;
 }
 
@@ -55,8 +55,8 @@ body {
 }
 
 .pagination .page-item.active .page-link {
-    background-color: #F58220;
-    border-color: #F58220;
+    background-color: #DE9354;
+    border-color: #DE9354;
     color: #FFFFFF;
 }
 
@@ -149,7 +149,7 @@ body {
     justify-content: center;
     border-radius: 14px;
     background-color: #fff0e2;
-    color: #F58220;
+    color: #DE9354;
     font-size: 1.35rem;
     margin-bottom: 16px;
 }
@@ -232,7 +232,7 @@ body {
 
 .dashboard-plan-notes {
     background-color: #fff8f1;
-    border-left: 4px solid #F58220;
+    border-left: 4px solid #DE9354;
     padding: 14px 18px;
     border-radius: 10px;
     color: #495057;
@@ -319,11 +319,104 @@ body {
 
 .dashboard-empty-state .empty-icon {
     font-size: 2.5rem;
-    color: #F58220;
+    color: #DE9354;
     margin-bottom: 14px;
 }
 
+.dashboard-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.dashboard-filter-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #FFFFFF;
+    color: #495057;
+    border: 1px solid #e9ecef;
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dashboard-filter-link:hover {
+    border-color: rgba(245, 130, 32, 0.5);
+    color: #c8640d;
+}
+
+.dashboard-filter-link.active {
+    background-color: #DE9354;
+    border-color: #DE9354;
+    color: #FFFFFF;
+}
+
+.dashboard-filter-count {
+    background-color: rgba(0, 0, 0, 0.07);
+    border-radius: 50px;
+    padding: 1px 9px;
+    font-size: 0.78rem;
+}
+
+.dashboard-filter-link.active .dashboard-filter-count {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.dashboard-day-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-day-filter-label {
+    color: #6c757d;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+}
+
+.dashboard-day-filter-btn {
+    background-color: #f1f3f5;
+    color: #343a40;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dashboard-day-filter-btn:hover {
+    border-color: rgba(245, 130, 32, 0.5);
+    color: #c8640d;
+}
+
+.dashboard-day-filter-btn.active {
+    background-color: #DE9354;
+    color: #FFFFFF;
+}
+
+.dashboard-day-filter-btn:focus-visible {
+    outline: 2px solid #DE9354;
+    outline-offset: 2px;
+}
+
+.dashboard-count-pill {
+    column-gap: 4px;
+}
+
 @media (max-width: 768px) {
+    body { background-image: none; }
     .main-content {
         padding: 18px;
         margin: 15px auto;

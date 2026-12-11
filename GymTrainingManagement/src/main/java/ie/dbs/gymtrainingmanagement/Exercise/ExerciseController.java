@@ -1,12 +1,11 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentService;
 import ie.dbs.gymtrainingmanagement.Equipment.MuscleGroup;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,6 +15,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping("/exercises")
 public class ExerciseController {
+    private static final int PAGE_SIZE = 10;
+
     private final ExerciseService exerciseService;
     private final EquipmentService equipmentService;
 
@@ -25,15 +26,15 @@ public class ExerciseController {
     }
 
     @GetMapping
-    public String listExercises(
-            @RequestParam(defaultValue = "0") int page,
-            Model model) {
-        page = Math.max(0, page);
-        Page<Exercise> exercisePage = exerciseService.getExercises(
-                PageRequest.of(page, 10, Sort.by("name").ascending())
-        );
-        model.addAttribute("exercises", exercisePage.getContent());
+    public String listExercises(@RequestParam(defaultValue = "0") int page, Model model) {
+        Page<Exercise> exercisePage = exerciseService.getExercisePage(page, PAGE_SIZE);
+
+        if (exercisePage.getTotalPages() > 0 && page >= exercisePage.getTotalPages()) {
+            return "redirect:/exercises?page=" + (exercisePage.getTotalPages() - 1);
+        }
+
         model.addAttribute("exercisePage", exercisePage);
+        model.addAttribute("exercises", exercisePage.getContent());
         return "exercise/list";
     }
 

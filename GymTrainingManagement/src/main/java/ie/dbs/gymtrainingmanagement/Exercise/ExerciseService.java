@@ -1,9 +1,11 @@
 package ie.dbs.gymtrainingmanagement.Exercise;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+
 import ie.dbs.gymtrainingmanagement.Common.FieldValidationException;
 import ie.dbs.gymtrainingmanagement.Equipment.Equipment;
 import ie.dbs.gymtrainingmanagement.Equipment.EquipmentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,18 +25,26 @@ public class ExerciseService {
     @Transactional
     public Exercise createExercise(ExerciseForm form) {
         Equipment equipment = findEquipment(form.getEquipmentId());
+
         String name = form.getName().trim();
         if (exerciseRepository.existsByNameIgnoreCase(name)) {
             throw nameTaken();
         }
+
         Exercise exercise = new Exercise(
                 name, blankToNull(form.getDescription()), form.getMuscleGroup(), equipment);
         return exerciseRepository.save(exercise);
     }
 
     @Transactional(readOnly = true)
-    public Page<Exercise> getExercises(Pageable pageable) {
-        return exerciseRepository.findAll(pageable);
+    public List<Exercise> getExercises() {
+        return exerciseRepository.findAllWithDetails();
+    }
+
+    @Transactional(readOnly = true)
+    public Page<Exercise> getExercisePage(int page, int size) {
+        return exerciseRepository.findPageWithDetails(
+                PageRequest.of(Math.max(page, 0), size, Sort.by("name").ascending()));
     }
 
     @Transactional(readOnly = true)
@@ -51,11 +61,14 @@ public class ExerciseService {
     public Exercise updateExercise(Long id, ExerciseForm form) {
         Exercise exercise = exerciseRepository.findById(id).orElse(null);
         if (exercise == null) return null;
+
         Equipment equipment = findEquipment(form.getEquipmentId());
+
         String name = form.getName().trim();
         if (exerciseRepository.existsByNameIgnoreCaseAndIdNot(name, id)) {
             throw nameTaken();
         }
+
         exercise.setName(name);
         exercise.setDescription(blankToNull(form.getDescription()));
         exercise.setMuscleGroup(form.getMuscleGroup());

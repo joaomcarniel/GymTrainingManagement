@@ -135,7 +135,6 @@
                     </div>
                 </div>
             </section>
-
             <section class="mb-4">
                 <div class="d-flex flex-column flex-sm-row
                             justify-content-between align-items-sm-center gap-2">
@@ -150,7 +149,6 @@
                             Your personalised training programmes.
                         </p>
                     </div>
-
                     <span class="dashboard-count-pill align-self-start align-self-sm-center">
                         <i class="bi bi-layers me-1" style="color: #F58220;"></i>
                         <span th:text="${#lists.size(plans)}">0</span>
@@ -158,43 +156,65 @@
                     </span>
 
                 </div>
-
             </section>
-
-            <div th:if="${#lists.isEmpty(plans)}"
+            <nav class="dashboard-filter" th:if="${totalPlanCount > 0}" aria-label="Filter workout plans">
+                <a class="dashboard-filter-link"
+                   th:classappend="${status == 'all'} ? 'active'"
+                   th:href="@{/dashboard(status='all')}">
+                    All
+                    <span class="dashboard-filter-count" th:text="${totalPlanCount}">0</span>
+                </a>
+                <a class="dashboard-filter-link"
+                   th:classappend="${status == 'active'} ? 'active'"
+                   th:href="@{/dashboard(status='active')}">
+                    Active
+                    <span class="dashboard-filter-count" th:text="${activePlanCount}">0</span>
+                </a>
+                <a class="dashboard-filter-link"
+                   th:classappend="${status == 'inactive'} ? 'active'"
+                   th:href="@{/dashboard(status='inactive')}">
+                    Inactive
+                    <span class="dashboard-filter-count" th:text="${inactivePlanCount}">0</span>
+                </a>
+            </nav>
+            <div th:if="${totalPlanCount == 0}"
                  class="dashboard-empty-state mb-4">
-
                 <div class="empty-icon">
                     <i class="bi bi-clipboard2-x"></i>
                 </div>
-
                 <h3 class="h5 text-dark fw-bold">
                     No workout plans yet
                 </h3>
-
                 <p class="mb-0 mx-auto" style="max-width: 420px;">
                     Your trainer will add a personalised workout plan for you.
                     Check back soon!
                 </p>
-
             </div>
-
+            <div th:if="${totalPlanCount > 0 and #lists.isEmpty(plans)}"
+                 class="dashboard-empty-state mb-4">
+                <div class="empty-icon">
+                    <i class="bi bi-funnel"></i>
+                </div>
+                <h3 class="h5 text-dark fw-bold"
+                    th:text="${status == 'active' ? 'No active plans' : 'No inactive plans'}">
+                    No plans
+                </h3>
+                <p class="mb-3">There are no plans with this status.</p>
+                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                   th:href="@{/dashboard(status='all')}">Show all plans</a>
+            </div>
             <div th:each="view : ${plans}"
                  class="card dashboard-plan-card">
                 <div class="dashboard-plan-header">
-
                     <div class="d-flex flex-column flex-md-row
                                 justify-content-between align-items-md-start gap-2">
-
                         <div>
                             <div class="d-flex flex-wrap
                                         align-items-center gap-2">
-
                                 <h3 class="dashboard-plan-title mb-0"
                                     th:text="${view.plan.name}">
                                     Workout Plan
                                 </h3>
-
                                 <span class="badge rounded-pill px-3 py-1"
                                       th:classappend="${view.plan.active}
                                       ? 'dashboard-badge-active'
@@ -203,9 +223,7 @@
                                       ? 'Active'
                                       : 'Inactive'">
                                 </span>
-
                             </div>
-
                             <div class="dashboard-plan-date mt-2">
                                 <i class="bi bi-calendar3 me-1" style="color: #F58220;"></i>
                                 Starts
@@ -213,19 +231,15 @@
                                         th:text="${#temporals.format(view.plan.startDate, 'dd/MM/yyyy')}"></strong>
                             </div>
                         </div>
-
                         <div class="text-md-end">
                             <span class="dashboard-count-pill">
                                 <i class="bi bi-list-check me-1" style="color: #F58220;"></i>
-                                <span th:text="${#lists.size(view.items)}">0</span>
+                                <span data-exercise-count th:text="${#lists.size(view.items)}">0</span>
                                 <span th:text="${#lists.size(view.items) == 1 ? 'Exercise' : 'Exercises'}">Exercises</span>
                             </span>
                         </div>
-
                     </div>
-
                 </div>
-
                 <div class="dashboard-plan-body">
                     <div th:if="${view.plan.notes != null
                                  and !#strings.isEmpty(view.plan.notes)}"
@@ -241,6 +255,20 @@
                         </p>
 
                     </div>
+                    <div class="dashboard-day-filter mb-3"
+                         th:if="${#lists.size(view.days) > 1}"
+                         role="group" aria-label="Filter exercises by day">
+                        <span class="dashboard-day-filter-label">
+                            <i class="bi bi-calendar-week me-1" style="color: #F58220;"></i>Day
+                        </span>
+                        <button type="button" class="dashboard-day-filter-btn active"
+                                data-day-filter="" aria-pressed="true">All days</button>
+                        <button type="button" class="dashboard-day-filter-btn"
+                                th:each="day : ${view.days}"
+                                th:attr="data-day-filter=${day}"
+                                th:text="${day}"
+                                aria-pressed="false"></button>
+                    </div>
 
                     <div class="table-responsive">
                         <table class="table dashboard-workout-table">
@@ -255,7 +283,8 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr th:each="item : ${view.items}">
+                            <tr th:each="item : ${view.items}" data-day-row
+                                th:attr="data-day=${item.dayLabel != null ? item.dayLabel : ''}">
 
                                 <td class="text-muted fw-semibold"
                                     th:text="${item.orderIndex}">
@@ -294,7 +323,6 @@
                                     ? item.restSeconds + ' sec'
                                     : '-'}">
                                 </td>
-
                             </tr>
                             <tr th:if="${#lists.isEmpty(view.items)}">
                                 <td colspan="6"
@@ -312,5 +340,32 @@
 </div>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <script th:replace="~{fragments/layout :: scripts}"></script>
+
+<script>
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-day-filter]');
+        if (!button) return;
+
+        var card = button.closest('.dashboard-plan-card');
+        var day = button.getAttribute('data-day-filter');
+
+        card.querySelectorAll('[data-day-filter]').forEach(function (other) {
+            var selected = other === button;
+            other.classList.toggle('active', selected);
+            other.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+
+        var rows = card.querySelectorAll('tr[data-day-row]');
+        var visible = 0;
+        rows.forEach(function (row) {
+            var show = day === '' || row.getAttribute('data-day') === day;
+            row.hidden = !show;
+            if (show) visible++;
+        });
+
+        var counter = card.querySelector('[data-exercise-count]');
+        if (counter) counter.textContent = day === '' ? rows.length : visible + ' of ' + rows.length;
+    });
+</script>
 </body>
 </html>

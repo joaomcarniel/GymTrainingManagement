@@ -21,4 +21,12 @@ public class PlanView {
     public List<WorkoutPlanItem> getItems() {
         return items;
     }
+
+    public List<String> getDays() {
+        return items.stream()
+                .map(WorkoutPlanItem::getDayLabel)
+                .filter(day -> day != null && !day.isBlank())
+                .distinct()
+                .toList();
+    }
 }

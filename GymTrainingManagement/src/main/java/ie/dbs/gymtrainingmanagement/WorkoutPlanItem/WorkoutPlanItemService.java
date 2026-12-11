@@ -6,6 +6,8 @@ import ie.dbs.gymtrainingmanagement.WorkoutPlan.WorkoutPlan;
 import ie.dbs.gymtrainingmanagement.WorkoutPlan.WorkoutPlanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 @Service
@@ -42,6 +44,12 @@ public class WorkoutPlanItemService {
     @Transactional(readOnly = true)
     public List<WorkoutPlanItem> getItems(Long planId) {
         return itemRepository.findByPlanIdWithDetails(planId);
+    }
+
+
+    @Transactional(readOnly = true)
+    public Page<WorkoutPlanItem> getItems(Long planId, Pageable pageable) {
+        return itemRepository.findByPlanIdWithDetails(planId, pageable);
     }
 
     @Transactional(readOnly = true)
