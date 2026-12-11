@@ -45,7 +45,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/error", "/images/**", "/css/**").permitAll()
+                        .requestMatchers("/login", "/error", "/images/**", "/css/**", "/.well-known/**").permitAll()
                         .requestMatchers("/logins/**", "/staff/**").hasRole(admin)
                         .requestMatchers(HttpMethod.GET, "/gyms", "/equipment", "/gym-equipment", "/exercises")
                                 .authenticated()
