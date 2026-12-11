@@ -2,11 +2,41 @@
 
 
 
+Developer: João Marcos Carniel
+
+
+
 This project has been created as a solution for gyms and related fitness spaces. It uses the fiction name of Soul Fitness.
 
 
 
+
+
+The entities used are: gyms, members, staff, logins, roles, workout\_plans, workout\_plan\_items, gym\_equipments, exercises and equipments
+
+
+
+The stack used is Java on backend, Spring Boot, Spring Security, Spring Data JPA/Hibernate, thymeleaf, bootstrap, JavaScript, PostgreSQL and Maven.
+
+
+
+The backup and ERD of the database is attached on the project so you can run the project on your own machine.
+
+
+
 The project counts with 3 layers of access: member, staff and admin. As the names suggests, every access has different roles on the system.
+
+
+
+For admin you can use User: admin, Password: admin
+
+For member. User: member, Password: membermember
+
+For staff. User: aine.nolan, Password: aineaine
+
+
+
+These access are meant to be used for testing the system.
 
 
 
@@ -18,11 +48,9 @@ For the staff access, they can add, edit or delete members, exercises and workou
 
 
 
-For the staff access, all the access staff has plus they can edit, create or delete gyms, equipments and manage staff and logins deciding who can use the system.
+For the admin access, all the access staff has plus they can edit, create or delete gyms, equipments and manage staff and logins deciding who can use the system.
 
 
-
-The entities used are: gyms, members, staff, logins, roles, workout\_plans, workout\_plan\_items, gym\_equipments, exercises and equipments
 
 
 
