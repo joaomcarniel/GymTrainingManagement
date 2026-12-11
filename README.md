@@ -4,6 +4,12 @@
 
 Developer: João Marcos Carniel
 
+GitHub: https://github.com/joaomcarniel/GymTrainingManagement
+
+StudentId: 20082653
+
+Dublin Business School
+
 
 
 This project has been created as a solution for gyms and related fitness spaces. It uses the fiction name of Soul Fitness.
